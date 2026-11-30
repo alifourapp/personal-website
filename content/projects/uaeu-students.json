@@ -1,0 +1,26 @@
+{
+  "id": "uaeu-students",
+  "draft": false,
+  "order": 30,
+  "c": "bi",
+  "when": "Live",
+  "ar_t": "لوحة تحليلات طلاب جامعة الإمارات",
+  "en_t": "UAEU Student Analytics",
+  "ar": "لوحة تفاعلية تعرض أعداد الطلاب المسجلين وتوزيعاتهم الديموغرافية والاتجاهات الأكاديمية في جامعة الإمارات، وتسهّل مقارنة المؤشرات بين السنوات الأكاديمية.",
+  "en": "An interactive dashboard of student enrollment, demographic distributions and academic trends at UAE University, built to compare key metrics across academic years.",
+  "hl": [],
+  "tools": [
+    "Power BI",
+    "Excel"
+  ],
+  "tags": [
+    "Power BI",
+    "Education"
+  ],
+  "imgs": [
+    "/assets/projects/uaeu-1.jpg",
+    "/assets/projects/uaeu-2.jpg",
+    "/assets/projects/uaeu-3.jpg"
+  ],
+  "url": "https://app.powerbi.com/view?r=eyJrIjoiNGZhMjM4NDEtZTcyOC00Nzk3LTlkMjYtNTZjMDIxMzc3YjdjIiwidCI6Ijk3YTkyYjA0LTRjODctNDM0MS05YjA4LWQ4MDUxZWY4ZGNlMiIsImMiOjh9&pageName=aa6612379922ae49f471"
+}

@@ -57,6 +57,9 @@ img{max-width:100%;display:block}
 .field i:nth-child(1){width:46vmax;height:46vmax;background:var(--blob-a);top:-14vmax;inset-inline-start:-10vmax}
 .field i:nth-child(2){width:38vmax;height:38vmax;background:var(--blob-b);top:30vh;inset-inline-end:-14vmax;animation-duration:32s}
 .field i:nth-child(3){width:34vmax;height:34vmax;background:var(--blob-c);bottom:-16vmax;inset-inline-start:20vw;animation-duration:38s}
+/* square grid from the earlier design, layered on top of the soft blobs, fading out down the page */
+.field::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 15%,transparent),transparent 65%);filter:blur(20px);pointer-events:none}
+.field::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);opacity:.55;pointer-events:none}
 
 @keyframes drift{to{transform:translate3d(4vmax,3vmax,0) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.field i{animation:none} html{scroll-behavior:auto}}
@@ -759,14 +762,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <header class="nav">
   <div class="wrap navwrap">
     <nav class="bar" aria-label="Main">
-      <a class="brand notranslate" href="#home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V13M12 19V6M19 19v-9"/></svg></span><span class="ar">علي سمير صافي</span><span class="en">Ali Samir Safi</span></a>
+      <a class="brand notranslate" href="#home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V13M12 19V6M19 19v-9"/></svg></span><span class="ar" data-t="t1">علي سمير صافي</span><span class="en" data-t="t1">Ali Samir Safi</span></a>
       <div class="links-wrap" id="menuWrap">
         <ul id="menu">
-          <li><a href="#home" data-route="home"><span class="ar">الرئيسية</span><span class="en">Home</span></a></li>
-          <li><a href="#projects" data-route="projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a></li>
-          <li><a href="#about" data-route="about"><span class="ar">نبذة عني</span><span class="en">About</span></a></li>
-          <li><a href="#blog" data-route="blog"><span class="ar">المدونة</span><span class="en">Blog</span></a></li>
-          <li><a href="#contact" data-route="contact"><span class="ar">تواصل</span><span class="en">Contact</span></a></li>
+          <li><a href="#home" data-route="home"><span class="ar" data-t="t2">الرئيسية</span><span class="en" data-t="t2">Home</span></a></li>
+          <li><a href="#projects" data-route="projects"><span class="ar" data-t="t3">المشاريع</span><span class="en" data-t="t3">Projects</span></a></li>
+          <li><a href="#about" data-route="about"><span class="ar" data-t="t4">نبذة عني</span><span class="en" data-t="t4">About</span></a></li>
+          <li><a href="#blog" data-route="blog"><span class="ar" data-t="t5">المدونة</span><span class="en" data-t="t5">Blog</span></a></li>
+          <li><a href="#contact" data-route="contact"><span class="ar" data-t="t6">تواصل</span><span class="en" data-t="t6">Contact</span></a></li>
         </ul>
       </div>
       <div class="tools">
@@ -787,20 +790,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="wrap hero-grid">
       <div class="hero-main glass">
         <h1 class="name notranslate">
-          <span class="ar">علي سمير صافي</span><span class="en">Ali Samir Safi</span>
-          <span class="role"><span class="ar">محلل بيانات وتصوير بيانات الأعمال</span><span class="en">Data Analyst &amp; Business Visualization</span></span>
+          <span class="ar" data-t="t7">علي سمير صافي</span><span class="en" data-t="t7">Ali Samir Safi</span>
+          <span class="role"><span class="ar" data-t="t8">محلل بيانات وتصوير بيانات الأعمال</span><span class="en" data-t="t8">Data Analyst &amp; Business Visualization</span></span>
         </h1>
         <p class="lede">
-          <span class="ar">أحوّل البيانات المعقدة إلى رؤى واضحة وقابلة للتنفيذ، من خلال النمذجة الإحصائية ولوحات المعلومات التفاعلية والتقارير التي يفهمها الجمهور التقني وغير التقني. طالب في السنة الأخيرة بتخصص الإحصاء وتحليل البيانات مع تخصص فرعي في الذكاء الاصطناعي بجامعة الإمارات العربية المتحدة، ومهتم بتوظيف الذكاء الاصطناعي والأتمتة لجعل التحليل أسرع وأدق.</span>
-          <span class="en">I turn complex data into clear, practical insight through statistical modeling, interactive dashboards and reports that work for technical and non-technical audiences. Final-year Statistics &amp; Data Analytics student at UAE University with a minor in AI, focused on using AI and automation to make analysis faster and more reliable.</span>
+          <span class="ar" data-t="t80">أحوّل البيانات المعقدة إلى رؤى واضحة وقابلة للتنفيذ، من خلال النمذجة الإحصائية ولوحات المعلومات التفاعلية والتقارير التي يفهمها الجمهور التقني وغير التقني. طالب في السنة الأخيرة بتخصص الإحصاء وتحليل البيانات مع تخصص فرعي في الذكاء الاصطناعي بجامعة الإمارات العربية المتحدة، ومهتم بتوظيف الذكاء الاصطناعي والأتمتة لجعل التحليل أسرع وأدق.</span>
+          <span class="en" data-t="t80">I turn complex data into clear, practical insight through statistical modeling, interactive dashboards and reports that work for technical and non-technical audiences. Final-year Statistics &amp; Data Analytics student at UAE University with a minor in AI, focused on using AI and automation to make analysis faster and more reliable.</span>
         </p>
         <div class="actions">
-          <a class="btn primary" href="#projects"><span class="ar">استعرض المشاريع</span><span class="en">View projects</span></a>
+          <a class="btn primary" href="#projects"><span class="ar" data-t="t9">استعرض المشاريع</span><span class="en" data-t="t9">View projects</span></a>
         </div>
       </div>
       <div class="hero-side">
         <figure class="portrait glass" style="margin:0">
-          <img src="assets/profile.jpg" alt="Ali Samir Safi" width="1020" height="1385" decoding="async">
+          <img data-img="profile" src="assets/profile.jpg" alt="Ali Samir Safi" width="1020" height="1385" decoding="async">
         </figure>
       </div>
     </div>
@@ -811,17 +814,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="wrap">
       <div class="dash glass">
         <div class="kpi kpi-exp">
-          <span class="kpi-tag"><span class="ar">الخبرة</span><span class="en">Experience</span></span>
-          <span class="kpi-n"><span class="pre">+</span><span class="v" data-to="2">2</span></span>
-          <span class="kpi-l"><span class="ar">سنوات من الخبرة البحثية والعملية</span><span class="en">Years of research & work experience</span></span>
+          <span class="kpi-tag"><span class="ar" data-t="t10">الخبرة</span><span class="en" data-t="t10">Experience</span></span>
+          <span class="kpi-n"><span class="pre">+</span><span class="v" data-n="n1" data-to="2">2</span></span>
+          <span class="kpi-l"><span class="ar" data-t="t11">سنوات من الخبرة البحثية والعملية</span><span class="en" data-t="t11">Years of research & work experience</span></span>
           <span class="kpi-sub mono">2025 → 2026</span>
         </div>
         <div class="kpi-cells">
-          <div class="kpi"><span class="kpi-n"><span class="v" data-to="2">2</span></span><span class="kpi-l"><span class="ar">أبحاث منشورة ومحكّمة</span><span class="en">Peer-reviewed publications</span></span></div>
-          <div class="kpi"><span class="kpi-n"><span class="v" data-to="9">9</span></span><span class="kpi-l"><span class="ar">مشاريع تحليل بيانات</span><span class="en">Data analytics projects</span></span></div>
-          <div class="kpi"><span class="kpi-n"><span class="v" data-to="3">3</span></span><span class="kpi-l"><span class="ar">لوحات Power BI منشورة</span><span class="en">Live Power BI dashboards</span></span></div>
-          <div class="kpi"><span class="kpi-n"><span class="v" data-to="5">5</span></span><span class="kpi-l"><span class="ar">شهادات ودورات مهنية</span><span class="en">Certifications & courses</span></span></div>
-          <div class="kpi"><span class="kpi-n"><span class="v" data-to="4">4</span></span><span class="kpi-l"><span class="ar">مؤتمرات وورش ومسابقات</span><span class="en">Conferences, workshops & competitions</span></span></div>
+          <div class="kpi"><span class="kpi-n"><span class="v" data-n="n2" data-to="2">2</span></span><span class="kpi-l"><span class="ar" data-t="t12">أبحاث منشورة ومحكّمة</span><span class="en" data-t="t12">Peer-reviewed publications</span></span></div>
+          <div class="kpi"><span class="kpi-n"><span class="v" data-n="n3" data-to="9">9</span></span><span class="kpi-l"><span class="ar" data-t="t13">مشاريع تحليل بيانات</span><span class="en" data-t="t13">Data analytics projects</span></span></div>
+          <div class="kpi"><span class="kpi-n"><span class="v" data-n="n4" data-to="3">3</span></span><span class="kpi-l"><span class="ar" data-t="t14">لوحات Power BI منشورة</span><span class="en" data-t="t14">Live Power BI dashboards</span></span></div>
+          <div class="kpi"><span class="kpi-n"><span class="v" data-n="n5" data-to="5">5</span></span><span class="kpi-l"><span class="ar" data-t="t15">شهادات ودورات مهنية</span><span class="en" data-t="t15">Certifications & courses</span></span></div>
+          <div class="kpi"><span class="kpi-n"><span class="v" data-n="n6" data-to="4">4</span></span><span class="kpi-l"><span class="ar" data-t="t16">مؤتمرات وورش ومسابقات</span><span class="en" data-t="t16">Conferences, workshops & competitions</span></span></div>
         </div>
       </div>
     </div>
@@ -832,15 +835,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="wrap">
       <div class="ai-wrap glass">
         <div class="ai-intro">
-          <p class="eyebrow"><span class="ar">اهتمام رئيسي</span><span class="en">Core interest</span></p>
-          <h2><span class="ar">الذكاء الاصطناعي والأتمتة</span><span class="en">AI &amp; automation</span></h2>
-          <p class="muted"><span class="ar">أجمع بين الأساس الإحصائي وأدوات الذكاء الاصطناعي الحديثة لبناء نماذج تنبؤية وأتمتة خطوات التحليل المتكررة، حتى يتفرغ الوقت للأسئلة المهمة.</span><span class="en">I combine a statistical foundation with modern AI tools to build predictive models and automate repetitive analysis steps, so time goes to the questions that matter.</span></p>
+          <p class="eyebrow"><span class="ar" data-t="t17">اهتمام رئيسي</span><span class="en" data-t="t17">Core interest</span></p>
+          <h2><span class="ar" data-t="t18">الذكاء الاصطناعي والأتمتة</span><span class="en" data-t="t18">AI &amp; automation</span></h2>
+          <p class="muted"><span class="ar" data-t="t19">أجمع بين الأساس الإحصائي وأدوات الذكاء الاصطناعي الحديثة لبناء نماذج تنبؤية وأتمتة خطوات التحليل المتكررة، حتى يتفرغ الوقت للأسئلة المهمة.</span><span class="en" data-t="t19">I combine a statistical foundation with modern AI tools to build predictive models and automate repetitive analysis steps, so time goes to the questions that matter.</span></p>
         </div>
         <div class="ai-grid">
-        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v1H7a3 3 0 0 0 0 6h2v1a3 3 0 0 0 6 0v-1h2a3 3 0 0 0 0-6h-2V6a3 3 0 0 0-3-3z"/><circle cx="12" cy="10" r="1.5"/></svg></span><h3><span class="ar">تخصص فرعي في الذكاء الاصطناعي</span><span class="en">Minor in Artificial Intelligence</span></h3><p><span class="ar">دراسة الذكاء الاصطناعي وتعلّم الآلة والنمذجة التنبؤية ونماذج الأشجار، إلى جانب تخصص الإحصاء.</span><span class="en">Coursework in AI, machine learning, predictive and tree-based modeling alongside statistics.</span></p></div>
-        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg></span><h3><span class="ar">تطوير بمساعدة الذكاء الاصطناعي</span><span class="en">Agentic AI-assisted development</span></h3><p><span class="ar">شهادة Claude Code 101 من Anthropic: تطوير بمساعدة وكلاء الذكاء الاصطناعي، وإدارة السياق، وأدوات أتمتة سير العمل.</span><span class="en">Claude Code 101 by Anthropic: agentic AI-assisted development, context management and workflow tooling.</span></p></div>
-        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span><h3><span class="ar">أتمتة التحليل</span><span class="en">Automating analysis</span></h3><p><span class="ar">كود R وPython موثّق وقابل لإعادة التشغيل، ولوحات Power BI تتحدّث تلقائيًا بدل التقارير اليدوية المتكررة.</span><span class="en">Documented, reproducible R and Python code, and Power BI dashboards that refresh instead of repeated manual reports.</span></p></div>
-        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3><span class="ar">الذكاء الاصطناعي في التطبيق</span><span class="en">AI in practice</span></h3><p><span class="ar">منصة FlexStop في هاكاثون هيئة النقل بعجمان: نموذج تنبؤ بالطلب مبني من الصفر ومحرك مطابقة جغرافي. وورشة في معالجة اللغات الطبيعية.</span><span class="en">FlexStop at the Ajman Transport Authority Hackathon: a from-scratch demand model and geospatial matching engine. Plus an NLP workshop.</span></p></div>
+        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v1H7a3 3 0 0 0 0 6h2v1a3 3 0 0 0 6 0v-1h2a3 3 0 0 0 0-6h-2V6a3 3 0 0 0-3-3z"/><circle cx="12" cy="10" r="1.5"/></svg></span><h3><span class="ar" data-t="t20">تخصص فرعي في الذكاء الاصطناعي</span><span class="en" data-t="t20">Minor in Artificial Intelligence</span></h3><p><span class="ar" data-t="t21">دراسة الذكاء الاصطناعي وتعلّم الآلة والنمذجة التنبؤية ونماذج الأشجار، إلى جانب تخصص الإحصاء.</span><span class="en" data-t="t21">Coursework in AI, machine learning, predictive and tree-based modeling alongside statistics.</span></p></div>
+        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg></span><h3><span class="ar" data-t="t22">تطوير بمساعدة الذكاء الاصطناعي</span><span class="en" data-t="t22">Agentic AI-assisted development</span></h3><p><span class="ar" data-t="t23">شهادة Claude Code 101 من Anthropic: تطوير بمساعدة وكلاء الذكاء الاصطناعي، وإدارة السياق، وأدوات أتمتة سير العمل.</span><span class="en" data-t="t23">Claude Code 101 by Anthropic: agentic AI-assisted development, context management and workflow tooling.</span></p></div>
+        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span><h3><span class="ar" data-t="t24">أتمتة التحليل</span><span class="en" data-t="t24">Automating analysis</span></h3><p><span class="ar" data-t="t25">كود R وPython موثّق وقابل لإعادة التشغيل، ولوحات Power BI تتحدّث تلقائيًا بدل التقارير اليدوية المتكررة.</span><span class="en" data-t="t25">Documented, reproducible R and Python code, and Power BI dashboards that refresh instead of repeated manual reports.</span></p></div>
+        <div class="ai-card glass"><span class="ai-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3><span class="ar" data-t="t26">الذكاء الاصطناعي في التطبيق</span><span class="en" data-t="t26">AI in practice</span></h3><p><span class="ar" data-t="t27">منصة FlexStop في هاكاثون هيئة النقل بعجمان: نموذج تنبؤ بالطلب مبني من الصفر ومحرك مطابقة جغرافي. وورشة في معالجة اللغات الطبيعية.</span><span class="en" data-t="t27">FlexStop at the Ajman Transport Authority Hackathon: a from-scratch demand model and geospatial matching engine. Plus an NLP workshop.</span></p></div>
         </div>
       </div>
     </div>
@@ -850,8 +853,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <section class="tools-sec" style="padding-block:40px 24px">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="ar">بيئة العمل</span><span class="en">Toolkit</span></p>
-        <h2><span class="ar">البرامج والأدوات التي أعمل بها</span><span class="en">Software I work with</span></h2>
+        <p class="eyebrow"><span class="ar" data-t="t28">بيئة العمل</span><span class="en" data-t="t28">Toolkit</span></p>
+        <h2><span class="ar" data-t="t29">البرامج والأدوات التي أعمل بها</span><span class="en" data-t="t29">Software I work with</span></h2>
       </div>
     </div>
     <div class="wrap"><div class="marquee" aria-label="Tools"><div class="marquee-track"><div class="tool"><span class="lg"><img src="assets/logos/spss.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>SPSS</b><small>IBM · Statistics</small></span></div><div class="tool"><span class="lg"><img src="assets/logos/excel.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Excel</b><small>Microsoft</small></span></div><div class="tool"><span class="lg txt">JASP</span><span><b>JASP</b><small>Statistics</small></span></div><div class="tool"><span class="lg"><img src="assets/logos/rstudio.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>RStudio</b><small>Posit · R</small></span></div><div class="tool"><span class="lg"><img src="assets/logos/python.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Python</b><small>Programming</small></span></div><div class="tool"><span class="lg"><img src="assets/logos/pycharm.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>PyCharm</b><small>JetBrains · IDE</small></span></div><div class="tool"><span class="lg"><img src="assets/logos/zoho.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Zoho</b><small>Analytics</small></span></div><div class="tool"><span class="lg"><img src="assets/logos/tableau.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Tableau</b><small>Visualization</small></span></div><div class="tool"><span class="lg"><img src="assets/logos/powerbi.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Power BI</b><small>Microsoft · BI</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/spss.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>SPSS</b><small>IBM · Statistics</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/excel.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Excel</b><small>Microsoft</small></span></div><div class="tool" aria-hidden="true"><span class="lg txt">JASP</span><span><b>JASP</b><small>Statistics</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/rstudio.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>RStudio</b><small>Posit · R</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/python.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Python</b><small>Programming</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/pycharm.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>PyCharm</b><small>JetBrains · IDE</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/zoho.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Zoho</b><small>Analytics</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/tableau.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Tableau</b><small>Visualization</small></span></div><div class="tool" aria-hidden="true"><span class="lg"><img src="assets/logos/powerbi.svg" alt="" width="28" height="28" loading="lazy"></span><span><b>Power BI</b><small>Microsoft · BI</small></span></div></div></div></div>
@@ -867,10 +870,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="wrap">
       <div class="feature-head">
         <div class="sec-head" style="margin:0">
-          <p class="eyebrow"><span class="ar">أعمال مميزة</span><span class="en">Featured work</span></p>
-          <h2><span class="ar">لوحات بيانات تفاعلية</span><span class="en">Interactive dashboards</span></h2>
+          <p class="eyebrow"><span class="ar" data-t="t30">أعمال مميزة</span><span class="en" data-t="t30">Featured work</span></p>
+          <h2><span class="ar" data-t="t31">لوحات بيانات تفاعلية</span><span class="en" data-t="t31">Interactive dashboards</span></h2>
         </div>
-        <a class="more" href="#projects"><span class="ar">كل المشاريع</span><span class="en">All projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="more" href="#projects"><span class="ar" data-t="t32">كل المشاريع</span><span class="en" data-t="t32">All projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="projects" id="featured"></div>
     </div>
@@ -878,8 +881,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cta-band glass">
-        <h2><span class="ar">تبحث عن محلل بيانات لفريقك أو مشروعك البحثي؟</span><span class="en">Looking for a data analyst for your team or research project?</span></h2>
-        <a class="btn primary" href="#contact"><span class="ar">تواصل معي</span><span class="en">Get in touch</span></a>
+        <h2><span class="ar" data-t="t33">تبحث عن محلل بيانات لفريقك أو مشروعك البحثي؟</span><span class="en" data-t="t33">Looking for a data analyst for your team or research project?</span></h2>
+        <a class="btn primary" href="#contact"><span class="ar" data-t="t34">تواصل معي</span><span class="en" data-t="t34">Get in touch</span></a>
       </div>
     </div>
   </section>
@@ -889,9 +892,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <section class="page page-sub" id="projects" hidden>
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="ar">أعمال مختارة</span><span class="en">Selected work</span></p>
-        <h2><span class="ar">المشاريع</span><span class="en">Projects</span></h2>
-        <p class="muted"><span class="ar">مشاريع أكاديمية وتقنية في النمذجة الإحصائية، ولوحات Power BI تفاعلية، ومشاريع ذكاء اصطناعي من الهاكاثونات.</span><span class="en">Academic and technical work in statistical modeling, interactive Power BI dashboards, and AI hackathon projects.</span></p>
+        <p class="eyebrow"><span class="ar" data-t="t35">أعمال مختارة</span><span class="en" data-t="t35">Selected work</span></p>
+        <h2><span class="ar" data-t="t36">المشاريع</span><span class="en" data-t="t36">Projects</span></h2>
+        <p class="muted"><span class="ar" data-t="t37">مشاريع أكاديمية وتقنية في النمذجة الإحصائية، ولوحات Power BI تفاعلية، ومشاريع ذكاء اصطناعي من الهاكاثونات.</span><span class="en" data-t="t37">Academic and technical work in statistical modeling, interactive Power BI dashboards, and AI hackathon projects.</span></p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       <div class="projects" id="projectGrid"></div>
@@ -903,35 +906,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <section class="page page-sub" id="about" hidden>
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="ar">الخبرة والتعليم</span><span class="en">Experience &amp; education</span></p>
-        <h2><span class="ar">نبذة عني</span><span class="en">About me</span></h2>
-        <p class="muted"><span class="ar">خبرة عملية في R وPython وSQL وSPSS وExcel، وأدوات ذكاء الأعمال مثل Power BI وTableau. أتقن فحص البيانات وتنظيفها والتحقق منها لضمان دقتها، واكتشاف الأنماط والقيم الشاذة والاتجاهات، وكتابة كود R قابل لإعادة الإنتاج.</span><span class="en">Hands-on experience in R, Python, SQL, SPSS, Excel and BI tools such as Power BI and Tableau. I examine, clean and validate data to protect its accuracy, find patterns, outliers and trends, and write reproducible R code.</span></p>
+        <p class="eyebrow"><span class="ar" data-t="t38">الخبرة والتعليم</span><span class="en" data-t="t38">Experience &amp; education</span></p>
+        <h2><span class="ar" data-t="t39">نبذة عني</span><span class="en" data-t="t39">About me</span></h2>
+        <p class="muted"><span class="ar" data-t="t40">خبرة عملية في R وPython وSQL وSPSS وExcel، وأدوات ذكاء الأعمال مثل Power BI وTableau. أتقن فحص البيانات وتنظيفها والتحقق منها لضمان دقتها، واكتشاف الأنماط والقيم الشاذة والاتجاهات، وكتابة كود R قابل لإعادة الإنتاج.</span><span class="en" data-t="t40">Hands-on experience in R, Python, SQL, SPSS, Excel and BI tools such as Power BI and Tableau. I examine, clean and validate data to protect its accuracy, find patterns, outliers and trends, and write reproducible R code.</span></p>
       </div>
       <div class="about-grid">
         <div class="panel glass">
-          <h3 class="ph"><span class="ar">الخبرة البحثية والعملية</span><span class="en">Research &amp; work experience</span></h3>
+          <h3 class="ph"><span class="ar" data-t="t41">الخبرة البحثية والعملية</span><span class="en" data-t="t41">Research &amp; work experience</span></h3>
           <ul class="timeline" id="timeline"></ul>
         </div>
         <div style="display:grid;gap:16px;align-content:start;min-width:0">
           <div class="panel glass edu">
-            <h3 class="ph"><span class="ar">التعليم</span><span class="en">Education</span></h3>
-            <h3><span class="ar">بكالوريوس العلوم في الإحصاء وتحليل البيانات</span><span class="en">B.Sc. Statistics and Data Analytics</span></h3>
-            <p class="muted"><span class="ar">تخصص فرعي في الذكاء الاصطناعي · جامعة الإمارات العربية المتحدة، العين</span><span class="en">Minor in Artificial Intelligence · United Arab Emirates University, Al Ain</span></p>
+            <h3 class="ph"><span class="ar" data-t="t42">التعليم</span><span class="en" data-t="t42">Education</span></h3>
+            <h3><span class="ar" data-t="t43">بكالوريوس العلوم في الإحصاء وتحليل البيانات</span><span class="en" data-t="t43">B.Sc. Statistics and Data Analytics</span></h3>
+            <p class="muted"><span class="ar" data-t="t44">تخصص فرعي في الذكاء الاصطناعي · جامعة الإمارات العربية المتحدة، العين</span><span class="en" data-t="t44">Minor in Artificial Intelligence · United Arab Emirates University, Al Ain</span></p>
             <div class="gpa">
               <span class="mono" style="font-size:.82rem;direction:ltr;unicode-bidi:isolate">Aug 2024 – Dec 2027</span>
             </div>
           </div>
           <div class="panel glass">
-            <h3 class="ph"><span class="ar">الأبحاث المنشورة</span><span class="en">Publications</span></h3>
+            <h3 class="ph"><span class="ar" data-t="t45">الأبحاث المنشورة</span><span class="en" data-t="t45">Publications</span></h3>
             <div class="pubs" id="pubs"></div>
           </div>
         </div>
         <div class="panel glass">
-          <h3 class="ph"><span class="ar">الشهادات والتطوير المهني</span><span class="en">Certifications</span></h3>
+          <h3 class="ph"><span class="ar" data-t="t46">الشهادات والتطوير المهني</span><span class="en" data-t="t46">Certifications</span></h3>
           <ul class="list" id="certs"></ul>
         </div>
         <div class="panel glass">
-          <h3 class="ph"><span class="ar">المؤتمرات والمسابقات والجوائز</span><span class="en">Conferences, competitions &amp; awards</span></h3>
+          <h3 class="ph"><span class="ar" data-t="t47">المؤتمرات والمسابقات والجوائز</span><span class="en" data-t="t47">Conferences, competitions &amp; awards</span></h3>
           <ul class="list" id="events"></ul>
         </div>
       </div>
@@ -942,10 +945,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <section class="page page-sub" id="blog" hidden>
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="ar">ملاحظات وتحليلات</span><span class="en">Notes &amp; analysis</span></p>
-        <h2><span class="ar">المدونة</span><span class="en">Blog</span></h2>
+        <p class="eyebrow"><span class="ar" data-t="t48">ملاحظات وتحليلات</span><span class="en" data-t="t48">Notes &amp; analysis</span></p>
+        <h2><span class="ar" data-t="t49">المدونة</span><span class="en" data-t="t49">Blog</span></h2>
       </div>
-      <div class="posts" id="postList"><div class="empty glass"><span class="ar">جارٍ تحميل المقالات…</span><span class="en">Loading posts…</span></div></div>
+      <div class="posts" id="postList"><div class="empty glass"><span class="ar" data-t="t50">جارٍ تحميل المقالات…</span><span class="en" data-t="t50">Loading posts…</span></div></div>
     </div>
   </section>
 
@@ -953,35 +956,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <section class="page page-sub" id="contact" hidden>
     <div class="wrap">
       <div class="ct">
-        <div class="ct-photo"><img src="assets/profile.jpg" alt="" width="120" height="120"><i aria-hidden="true"></i></div>
-        <h2 class="ct-title"><span class="ar">خلّينا نحكي</span><span class="en">Let's talk</span></h2>
-        <p class="ct-lede"><span class="ar">السلام عليكم، أنا علي <span class="wave" aria-hidden="true">👋</span> زوّدني بمعلوماتك هنا وبنتواصل في أقرب فرصة.. يا هلا فيك <span aria-hidden="true">🌸</span></span><span class="en">Hi, I'm Ali <span class="wave" aria-hidden="true">👋</span> Leave your details here and we'll be in touch soon. You're most welcome <span aria-hidden="true">🌸</span></span></p>
+        <div class="ct-photo"><img data-img="profile" src="assets/profile.jpg" alt="" width="120" height="120"><i aria-hidden="true"></i></div>
+        <h2 class="ct-title"><span class="ar" data-t="t51">خلّينا نحكي</span><span class="en" data-t="t51">Let's talk</span></h2>
+        <p class="ct-lede"><span class="ar" data-t="t52">السلام عليكم، أنا علي <span class="wave" aria-hidden="true">👋</span> زوّدني بمعلوماتك هنا وبنتواصل في أقرب فرصة.. يا هلا فيك <span aria-hidden="true">🌸</span></span><span class="en" data-t="t52">Hi, I'm Ali <span class="wave" aria-hidden="true">👋</span> Leave your details here and we'll be in touch soon. You're most welcome <span aria-hidden="true">🌸</span></span></p>
         <div class="ct-card glass">
           <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="contactForm" novalidate>
             <input type="hidden" name="form-name" value="contact">
             <p class="hp"><label>Company <input name="company" id="company" tabindex="-1" autocomplete="off"></label></p>
             <div class="field-row">
-              <div class="fl"><input aria-describedby="f-name-err" id="f-name" name="name" required autocomplete="name" placeholder=" "><label for="f-name"><span class="ar">اسمك</span><span class="en">Your name</span></label><span class="ferr" id="f-name-err" role="alert"></span></div>
-              <div class="fl"><input aria-describedby="f-email-err" id="f-email" name="email" type="email" required autocomplete="email" dir="ltr" placeholder=" "><label for="f-email"><span class="ar">بريدك الإلكتروني</span><span class="en">Your email</span></label><span class="ferr" id="f-email-err" role="alert"></span></div>
+              <div class="fl"><input aria-describedby="f-name-err" id="f-name" name="name" required autocomplete="name" placeholder=" "><label for="f-name"><span class="ar" data-t="t53">اسمك</span><span class="en" data-t="t53">Your name</span></label><span class="ferr" id="f-name-err" role="alert"></span></div>
+              <div class="fl"><input aria-describedby="f-email-err" id="f-email" name="email" type="email" required autocomplete="email" dir="ltr" placeholder=" "><label for="f-email"><span class="ar" data-t="t54">بريدك الإلكتروني</span><span class="en" data-t="t54">Your email</span></label><span class="ferr" id="f-email-err" role="alert"></span></div>
             </div>
-            <div class="fl"><input id="f-subject" name="subject" placeholder=" "><label for="f-subject"><span class="ar">الموضوع</span><span class="en">Subject</span></label></div>
-            <div class="fl"><textarea aria-describedby="f-message-err" id="f-message" name="message" required placeholder=" " maxlength="2000"></textarea><label for="f-message"><span class="ar">رسالتك</span><span class="en">Your message</span></label><span class="ferr" id="f-message-err" role="alert"></span></div>
+            <div class="fl"><input id="f-subject" name="subject" placeholder=" "><label for="f-subject"><span class="ar" data-t="t55">الموضوع</span><span class="en" data-t="t55">Subject</span></label></div>
+            <div class="fl"><textarea aria-describedby="f-message-err" id="f-message" name="message" required placeholder=" " maxlength="2000"></textarea><label for="f-message"><span class="ar" data-t="t56">رسالتك</span><span class="en" data-t="t56">Your message</span></label><span class="ferr" id="f-message-err" role="alert"></span></div>
             <div class="cx-send">
-              <button class="btn primary send-btn" type="submit"><span class="ar">أرسل الرسالة</span><span class="en">Send message</span><svg class="plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+              <button class="btn primary send-btn" type="submit"><span class="ar" data-t="t57">أرسل الرسالة</span><span class="en" data-t="t57">Send message</span><svg class="plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
               <p class="form-status" id="formStatus" role="status"></p>
             </div>
           </form>
           <div class="ct-done" id="ctDone" hidden>
             <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M15 27l7 7 15-16"/></svg>
-            <h3><span class="ar">وصلت رسالتك! 🌸</span><span class="en">Message received! 🌸</span></h3>
-            <p class="muted"><span class="ar">شكرًا إلك، بنتواصل قريب.</span><span class="en">Thank you, I'll be in touch soon.</span></p>
-            <button type="button" class="btn ghost" id="ctAgain"><span class="ar">إرسال رسالة أخرى</span><span class="en">Send another</span></button>
+            <h3><span class="ar" data-t="t58">وصلت رسالتك! 🌸</span><span class="en" data-t="t58">Message received! 🌸</span></h3>
+            <p class="muted"><span class="ar" data-t="t59">شكرًا إلك، بنتواصل قريب.</span><span class="en" data-t="t59">Thank you, I'll be in touch soon.</span></p>
+            <button type="button" class="btn ghost" id="ctAgain"><span class="ar" data-t="t60">إرسال رسالة أخرى</span><span class="en" data-t="t60">Send another</span></button>
           </div>
         </div>
         <div class="ct-social">
-          <span class="ct-or"><span class="ar">أو تواصل معي على</span><span class="en">or find me on</span></span>
-          <a href="https://linkedin.com/in/alisamirsafi1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.25H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg><span>LinkedIn</span></a>
-          <a href="https://github.com/AliSamirSafi1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
+          <span class="ct-or"><span class="ar" data-t="t61">أو تواصل معي على</span><span class="en" data-t="t61">or find me on</span></span>
+          <a data-l="l1" href="https://linkedin.com/in/alisamirsafi1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.25H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg><span>LinkedIn</span></a>
+          <a data-l="l2" href="https://github.com/AliSamirSafi1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
         </div>
       </div>
     </div>
@@ -999,16 +1002,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <div class="post-main">
     <article class="post-body glass pj-body">
       <div class="pj-gallery" id="pj-gallery"></div>
-      <section><h2><span class="ar">نبذة عن المشروع</span><span class="en">About the project</span></h2><div class="prose" id="pj-about"></div></section>
-      <section><h2><span class="ar">الأدوات المستخدمة</span><span class="en">Tools used</span></h2><div class="tool-chips" id="pj-tools"></div></section>
-      <section><h2><span class="ar">الأساليب والمهارات</span><span class="en">Methods &amp; skills</span></h2><div class="chips" id="pj-tags"></div></section>
+      <section><h2><span class="ar" data-t="t62">نبذة عن المشروع</span><span class="en" data-t="t62">About the project</span></h2><div class="prose" id="pj-about"></div></section>
+      <section><h2><span class="ar" data-t="t63">الأدوات المستخدمة</span><span class="en" data-t="t63">Tools used</span></h2><div class="tool-chips" id="pj-tools"></div></section>
+      <section><h2><span class="ar" data-t="t64">الأساليب والمهارات</span><span class="en" data-t="t64">Methods &amp; skills</span></h2><div class="chips" id="pj-tags"></div></section>
       <section class="pj-live" id="pj-live" hidden></section>
     </article>
-    <div class="post-foot"><a class="btn ghost" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="ar">عودة للمشاريع</span><span class="en">Back to projects</span></a></div>
+    <div class="post-foot"><a class="btn ghost" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="ar" data-t="t65">عودة للمشاريع</span><span class="en" data-t="t65">Back to projects</span></a></div>
    </div>
    <aside class="post-side">
-     <div class="side-card glass"><h3><span class="ar">معلومات المشروع</span><span class="en">Project facts</span></h3><div class="pj-facts" id="pj-facts"></div></div>
-     <div class="side-card glass"><h3><span class="ar">مشاريع أخرى</span><span class="en">More projects</span></h3><div class="side-list" id="pj-others"></div></div>
+     <div class="side-card glass"><h3><span class="ar" data-t="t66">معلومات المشروع</span><span class="en" data-t="t66">Project facts</span></h3><div class="pj-facts" id="pj-facts"></div></div>
+     <div class="side-card glass"><h3><span class="ar" data-t="t67">مشاريع أخرى</span><span class="en" data-t="t67">More projects</span></h3><div class="side-list" id="pj-others"></div></div>
    </aside>
   </div>
 </div>
@@ -1025,30 +1028,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <div class="post-main">
     <article class="post-body glass">
       <figure class="post-cover" id="pv-cover" hidden><img alt="" id="pv-cover-img"></figure>
-      <div class="byline"><img src="assets/profile.jpg" alt="" width="44" height="44"><span><small><span class="ar">كُتب بواسطة</span><span class="en">Written by</span></small><b><span class="ar">علي سمير</span><span class="en">Ali Samir</span><svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified"><title>Verified</title><path fill="currentColor" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 3l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l3 3 5.8-6.2"/></svg></b></span></div>
+      <div class="byline"><img data-img="profile" src="assets/profile.jpg" alt="" width="44" height="44"><span><small><span class="ar" data-t="t68">كُتب بواسطة</span><span class="en" data-t="t68">Written by</span></small><b><span class="ar" data-t="t69">علي سمير</span><span class="en" data-t="t69">Ali Samir</span><svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified"><title>Verified</title><path fill="currentColor" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 3l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l3 3 5.8-6.2"/></svg></b></span></div>
       <div class="prose" id="pv-body"></div>
       <div class="engage" role="group" aria-label="Article actions">
-        <button type="button" class="eng-btn" id="likeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="ar">إعجاب</span><span class="en">Like</span><b id="likeCount" hidden></b></button>
-        <a class="eng-btn" href="#post-comments" id="commentBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="ar">تعليق</span><span class="en">Comment</span></a>
-        <button type="button" class="eng-btn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="ar">نسخ الرابط</span><span class="en">Copy link</span></button>
+        <button type="button" class="eng-btn" id="likeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="ar" data-t="t70">إعجاب</span><span class="en" data-t="t70">Like</span><b id="likeCount" hidden></b></button>
+        <a class="eng-btn" href="#post-comments" id="commentBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="ar" data-t="t71">تعليق</span><span class="en" data-t="t71">Comment</span></a>
+        <button type="button" class="eng-btn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="ar" data-t="t72">نسخ الرابط</span><span class="en" data-t="t72">Copy link</span></button>
         <span class="eng-note" id="engNote" role="status"></span>
       </div>
     </article>
     <section class="comments glass" id="post-comments">
-      <h2><span class="ar">التعليقات</span><span class="en">Comments</span></h2>
+      <h2><span class="ar" data-t="t73">التعليقات</span><span class="en" data-t="t73">Comments</span></h2>
       <div id="giscusBox"></div>
     </section>
-    <div class="post-foot"><a class="btn ghost" href="#blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="ar">عودة للمقالات</span><span class="en">Back to articles</span></a></div>
+    <div class="post-foot"><a class="btn ghost" href="#blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="ar" data-t="t74">عودة للمقالات</span><span class="en" data-t="t74">Back to articles</span></a></div>
    </div>
    <aside class="post-side">
      <div class="side-card glass author-card">
-       <img src="assets/profile.jpg" alt="" width="72" height="72">
-       <b><span class="ar">علي سمير صافي</span><span class="en">Ali Samir Safi</span><svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified"><title>Verified</title><path fill="currentColor" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 3l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l3 3 5.8-6.2"/></svg></b>
-       <small><span class="ar">محلل بيانات وتصوير بيانات الأعمال</span><span class="en">Data Analyst &amp; Business Visualization</span></small>
-       <a class="btn primary" href="#contact"><span class="ar">تواصل معي</span><span class="en">Get in touch</span></a>
+       <img data-img="profile" src="assets/profile.jpg" alt="" width="72" height="72">
+       <b><span class="ar" data-t="t75">علي سمير صافي</span><span class="en" data-t="t75">Ali Samir Safi</span><svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified"><title>Verified</title><path fill="currentColor" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 3l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l3 3 5.8-6.2"/></svg></b>
+       <small><span class="ar" data-t="t76">محلل بيانات وتصوير بيانات الأعمال</span><span class="en" data-t="t76">Data Analyst &amp; Business Visualization</span></small>
+       <a class="btn primary" href="#contact"><span class="ar" data-t="t77">تواصل معي</span><span class="en" data-t="t77">Get in touch</span></a>
      </div>
      <div class="side-card glass">
-       <h3><span class="ar">أحدث المقالات</span><span class="en">Latest articles</span></h3>
+       <h3><span class="ar" data-t="t78">أحدث المقالات</span><span class="en" data-t="t78">Latest articles</span></h3>
        <div class="side-list" id="sideLatest"></div>
      </div>
    </aside>
@@ -1059,14 +1062,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> <span class="ar">علي سمير صافي</span><span class="en">Ali Samir Safi</span></span>
+    <span>© <span id="yr">2026</span> <span class="ar" data-t="t79">علي سمير صافي</span><span class="en" data-t="t79">Ali Samir Safi</span></span>
     <span class="mono">R · Python · SQL · Power BI</span>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
+window.SITE_TEXT = {}; /*SITE_TEXT_INJECT*/
 (function(){
+// Site texts edited with the pencil icons are saved in content/site-text.json and injected above at build time.
+const ST = window.SITE_TEXT || {};
+const ov = (name, d) => { window.SITE_DEFAULTS = window.SITE_DEFAULTS || {}; window.SITE_DEFAULTS[name] = d; return (ST.lists && Array.isArray(ST.lists[name])) ? ST.lists[name] : d; };
+(function applySiteText(){
+  const T = ST.text || {}, N = ST.num || {}, L = ST.links || {};
+  Object.keys(T).forEach(k => { ["ar","en"].forEach(l => { if(typeof T[k][l] === "string") document.querySelectorAll(`[data-t="${k}"].${l}`).forEach(el => el.innerHTML = T[k][l]); }); });
+  Object.keys(N).forEach(k => document.querySelectorAll(`[data-n="${k}"]`).forEach(el => { el.dataset.to = N[k]; el.textContent = N[k]; }));
+  Object.keys(L).forEach(k => document.querySelectorAll(`[data-l="${k}"]`).forEach(el => { if(L[k].href) el.href = L[k].href; }));
+  if(ST.img_version) document.querySelectorAll('img[data-img="profile"]').forEach(el => el.src = "assets/profile.jpg?v=" + ST.img_version);
+})();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const both = (ar,en) => `<span class="ar">${ar}</span><span class="en">${en}</span>`;
@@ -1079,19 +1093,20 @@ const ICON = {
 };
 
 /* ---------- content (from CV) ---------- */
-const SKILLS = [
+const SKILLS = ov("SKILLS", [
   {i:"code", ar:"البرمجة والأدوات", en:"Programming & tools", tags:["R","Python","SQL","Excel","SPSS","Java","Jupyter","Colab","VS Code","GitHub"]},
   {i:"stats", ar:"الإحصاء والتحليل", en:"Statistics & analysis", tags:["EDA","Hypothesis testing","Linear & logistic regression","Poisson & loglinear","Mixed-effects","PCA","Factor analysis","Clustering","MANOVA","LDA","Survey sampling"]},
   {i:"db", ar:"البيانات وقواعدها", en:"Data & databases", tags:["SQL Server","PostgreSQL","Star schema","Joins","Window functions","Views","Query optimization","Data cleaning"]},
   {i:"bi", ar:"ذكاء الأعمال والتصوير", en:"BI & visualization", tags:["Power BI","Tableau","Zoho","Dashboards","KPI tracking","Trend analysis","Reporting"]}
-];
+]);
 const CATS = [
   {k:"all", ar:"الكل", en:"All"},
   {k:"stat", ar:"النمذجة الإحصائية", en:"Statistical modeling"},
   {k:"bi", ar:"لوحات Power BI", en:"Power BI dashboards"},
   {k:"ai", ar:"الذكاء الاصطناعي والهاكاثون", en:"AI & hackathons"}
 ];
-const PROJECTS = [
+// Built-in copy of the projects. The live list comes from content/projects.json (edited in /admin).
+let PROJECTS = [
   {id:"hr-attrition", tools:["Power BI", "Power Query", "DAX"], imgs:["assets/projects/hr-1.jpg","assets/projects/hr-2.jpg","assets/projects/hr-3.jpg","assets/projects/hr-4.jpg"],
    hl:[["1,470 سجل موظف، أُعيد تنظيمها من ملف CSV واحد إلى نموذج Star Schema: جدول حقائق، و4 جداول أبعاد، وجدول مخصص للمقاييس.","1,470 employee records remodeled from one flat CSV into a star schema: 1 fact table, 4 dimension tables and a dedicated measures table."],["24 مقياس DAX مصنفة: مؤشرات أساسية، والتكلفة والتعويضات، وتحليل الأسباب الجذرية، والذكاء الزمني.","24 DAX measures grouped into core metrics, cost & compensation, root-cause analysis and time intelligence."],["4 صفحات: نظرة تنفيذية، والتحليل الديموغرافي، وتحليل الأسباب الجذرية، والأداء.","4 report pages: Executive Overview, Demographic Analysis, Root Cause Analysis and Performance."],["تنظيف البيانات في Power Query: حذف أعمدة بلا تباين، وتوحيد التصنيفات، واشتقاق الفئات العمرية وشرائح الرواتب ومدة الخدمة.","Power Query cleaning: dropped zero-variance columns, normalized labels, derived age groups, salary bands and tenure groups."]], c:"bi", when:"Live", ar_t:"لوحة تحليل استقالات الموظفين", en_t:"HR Employee Attrition Analytics",
    ar:"لوحة Power BI مبنية على نموذج بيانات Star Schema بدل جدول واحد مسطّح، تعرض استقالات الموظفين وخصائص القوى العاملة وأنماط الدوران وتكلفتها على العمل: من يغادر، ولماذا، وكم يكلّف ذلك.",
@@ -1130,7 +1145,7 @@ const PROJECTS = [
    en:"Analysed 10,000 subscription records, handled missing values and evaluated regression models to find the drivers of customer value.",
    tags:["EDA","Missing data","Regression"]}
 ];
-const TIMELINE = [
+const TIMELINE = ov("TIMELINE", [
   {when:"Fall 2026", ar_t:"مساعد إرشاد أكاديمي", en_t:"Academic Advising Assistant", ar_o:"مكتب الإرشاد الأكاديمي، كلية الأعمال والاقتصاد، جامعة الإمارات", en_o:"Academic Advising Office, College of Business & Economics, UAEU",
    ar:["مساعدة الطلاب في تسجيل المساقات وتقديم الإرشاد الأكاديمي","إعداد الخطط الدراسية للطلاب"], en:["Help students with course registration and academic guidance","Prepare study plans for students"]},
   {when:"Apr 2026 – Present", ar_t:"مدرّس أقران", en_t:"Peer Tutor", ar_o:"مركز الدروس الخصوصية، جامعة الإمارات", en_o:"Tutorial Center, UAEU",
@@ -1139,30 +1154,31 @@ const TIMELINE = [
    ar:["تطبيق ومقارنة انحدار Ridge ذي التأثيرات المختلطة وأشجار الانحدار والنماذج الخطية المختلطة في R على بيانات طولية غير متوازنة","كتابة كود R موثّق وقابل لإعادة الإنتاج، والمساهمة في أقسام المنهجية والنتائج"], en:["Implemented and compared mixed-effects ridge regression, regression trees and linear mixed models in R on unbalanced longitudinal data","Wrote documented, reproducible R code and co-wrote the methods and results"]},
   {when:"Mar 2025 – Mar 2026", ar_t:"مساعد بحث وشريك في التأليف", en_t:"Research Assistant & Co-Author", ar_o:"أبحاث علوم الأغذية وصحة الإنسان", en_o:"Food Science & Human Wellness Research",
    ar:["دراسة مقطعية لمعارف واتجاهات وممارسات استخدام النباتات الطبية في الإمارات","تحليلات إحصائية وصفية دعمت استنتاجات البحث المنشور"], en:["Cross-sectional KAP study of medicinal-plant use in the UAE","Descriptive statistical analyses supporting the published manuscript"]}
-];
-const PUBS = [
+]);
+const PUBS = ov("PUBS", [
   {ar_t:"رؤى حول معارف واتجاهات وممارسات استخدام النباتات الطبية في الإمارات: دراسة مقطعية", en_t:"Insights into Knowledge, Attitudes, and Practices of Medicinal Plant Use in the United Arab Emirates: A Cross-Sectional Study",
    src:"Alraish, Alsheriafi, Alkuwaiti, Safi S. K., & Safi A. (2026). Frontiers in Nutrition, 13, 1755440 · Scopus Q1", url:"https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1755440/abstract"},
   {ar_t:"توسيع النماذج الخطية المختلطة إلى طرق تنبؤية حديثة: انحدار Ridge ذو التأثيرات المختلطة وأشجار الانحدار", en_t:"Extension of Linear Mixed Models to Modern Predictive Methods: Mixed-Effects Ridge Regression and Regression Trees",
    src:"El-Horbaty, Alhefeiti, Safi A. S., Badawi, Estaitia, & Alzaghali (2025). Journal of Statistics and Computer Science, 4(2), 69–80"}
-];
-const CERTS = [
+]);
+const CERTS = ov("CERTS", [
   {y:"Aug 2026", ar:"Claude Code 101، من Anthropic", en:"Claude Code 101, Anthropic"},
   {y:"Apr 2026", ar:"ورشة مقدمة في معالجة اللغات الطبيعية، Qafza Tech", en:"Intro to NLP Workshop, Qafza Tech"},
   {y:"2025", ar:"دبلوم تحليل البيانات (60 ساعة): Python وSQL Server وPower BI وExcel، بيت العلوم المصري", en:"Data Analysis Diploma (60 h): Python, SQL Server, Power BI, Excel, Egyptian Science House"},
   {y:"2022", ar:"تصميم واجهات الويب: HTML5 وCSS وJavaScript وBootstrap", en:"Front-End Web Design: HTML5, CSS, JavaScript, Bootstrap"},
   {y:"2021", ar:"برمجة Java، SoloLearn", en:"Java Programming, SoloLearn"}
-];
-const EVENTS = [
+]);
+const EVENTS = ov("EVENTS", [
   {y:"Aug 2025", ar:"الاجتماعات الإحصائية المشتركة (JSM)، ناشفيل، الولايات المتحدة", en:"Joint Statistical Meetings (JSM), Nashville, USA"},
   {y:"2025", ar:"داتاثون اليوم العالمي للإحصاء، مؤسسة الإمارات للخدمات الصحية", en:"World Statistics Day Datathon, Emirates Health Services"},
   {y:"Oct 2025", ar:"المؤتمر الدولي الثالث لمركز الموهبة العالمي", en:"3rd World Giftedness Center International Conference"},
   {y:"2024 –", ar:"جائزة قائمة العميد، كلية الأعمال والاقتصاد", en:"Dean's List Award, College of Business & Economics"},
   {y:"Feb 2025", ar:"المركز الثالث، مسابقة المناظرات بين الكليات، جامعة الإمارات", en:"3rd place, Intercollegiate Debate Competition, UAEU"}
-];
+]);
 
 /* ---------- render static lists ---------- */
-$("#skillsGrid").innerHTML = SKILLS.map(s => `<div class="skill glass"><h3>${ICON[s.i]}${both(s.ar,s.en)}</h3><div class="chips">${s.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div></div>`).join("");
+function renderSkills(){ $("#skillsGrid").innerHTML = SKILLS.map((s,k) => `<div class="skill glass" data-list="SKILLS" data-i="${k}"><h3>${ICON[s.i]}${both(s.ar,s.en)}</h3><div class="chips">${s.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div></div>`).join(""); }
+renderSkills();
 const LOGO = {"Power BI":"powerbi","Excel":"excel","Python":"python","RStudio":"rstudio","R":"rstudio","SPSS":"spss","Tableau":"tableau","PyCharm":"pycharm","Zoho":"zoho"};
 const toolChip = t => `<span class="tool-chip">${LOGO[t] ? `<img src="assets/logos/${LOGO[t]}.svg" alt="" width="22" height="22">` : `<span class="tl">${esc(t.slice(0,2))}</span>`}${esc(t)}</span>`;
 function projArt(p){
@@ -1214,12 +1230,23 @@ function renderProjects(){
 }
 $("#projMore").addEventListener("click", () => { projShown += PAGE_SIZE; renderProjects(); window.__reveal && window.__reveal($("#projectGrid")); });
 $("#filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if(!b) return; cat = b.dataset.k; projShown = PAGE_SIZE; renderProjects(); window.__reveal && window.__reveal($("#projectGrid")); });
-renderProjects();
-$("#featured").innerHTML = PROJECTS.filter(p => p.c === "bi").map(p => `<article class="project glass"><div class="meta"><span class="cat">Power BI</span><span>Live</span></div><h3><a class="plink" href="#project-${p.id}">${both(p.ar_t,p.en_t)}</a></h3><p>${both(p.ar,p.en)}</p><div class="foot"><div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div><a class="live" href="${p.url}" target="_blank" rel="noopener">${both("اللوحة التفاعلية","Live dashboard")}${ICON.ext}</a></div></article>`).join("");
-$("#timeline").innerHTML = TIMELINE.map(t => `<li><span class="when">${t.when}</span><h3>${both(t.ar_t,t.en_t)}</h3><span class="org">${both(t.ar_o,t.en_o)}</span><ul>${t.ar.map((x,i)=>`<li>${both(x,t.en[i])}</li>`).join("")}</ul></li>`).join("");
-$("#pubs").innerHTML = PUBS.map(p => `<div class="pub"><span class="t">${p.url?`<a href="${p.url}" target="_blank" rel="noopener">`:""}${both(p.ar_t,p.en_t)}${p.url?"</a>":""}</span><span class="src" dir="ltr" style="text-align:start">${p.src}</span></div>`).join("");
-const li = arr => arr.map(x => `<li><span class="y">${x.y}</span><span>${both(x.ar,x.en)}</span></li>`).join("");
-$("#certs").innerHTML = li(CERTS); $("#events").innerHTML = li(EVENTS);
+function renderFeatured(){ $("#featured").innerHTML = PROJECTS.filter(p => p.c === "bi").map(p => `<article class="project glass"><div class="meta"><span class="cat">Power BI</span><span>Live</span></div><h3><a class="plink" href="#project-${p.id}">${both(p.ar_t,p.en_t)}</a></h3><p>${both(p.ar,p.en)}</p><div class="foot"><div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div><a class="live" href="${p.url}" target="_blank" rel="noopener">${both("اللوحة التفاعلية","Live dashboard")}${ICON.ext}</a></div></article>`).join(""); }
+renderProjects(); renderFeatured();
+// Load the projects published from /admin, then redraw everything that shows projects.
+fetch("content/projects.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  if(!Array.isArray(d) || !d.length) return;
+  PROJECTS = d.map(p => Object.assign({tools:[], tags:[], imgs:[]}, p));
+  renderProjects(); renderFeatured();
+  const k = document.querySelector('.kpi .v[data-to="9"]'); if(k){ k.dataset.to = PROJECTS.length; k.textContent = PROJECTS.length; }
+  if(currentProject || location.hash.startsWith("#project-")) route();
+});
+function renderLists(){
+$("#timeline").innerHTML = TIMELINE.map((t,k) => `<li data-list="TIMELINE" data-i="${k}"><span class="when">${t.when}</span><h3>${both(t.ar_t,t.en_t)}</h3><span class="org">${both(t.ar_o,t.en_o)}</span><ul>${(t.ar||[]).map((x,i)=>`<li>${both(x,(t.en||[])[i]||"")}</li>`).join("")}</ul></li>`).join("");
+$("#pubs").innerHTML = PUBS.map((p,k) => `<div class="pub" data-list="PUBS" data-i="${k}"><span class="t">${p.url?`<a href="${p.url}" target="_blank" rel="noopener">`:""}${both(p.ar_t,p.en_t)}${p.url?"</a>":""}</span><span class="src" dir="ltr" style="text-align:start">${p.src}</span></div>`).join("");
+const li = (arr, name) => arr.map((x,k) => `<li data-list="${name}" data-i="${k}"><span class="y">${x.y}</span><span>${both(x.ar,x.en)}</span></li>`).join("");
+$("#certs").innerHTML = li(CERTS, "CERTS"); $("#events").innerHTML = li(EVENTS, "EVENTS");
+}
+renderLists();
 $("#yr").textContent = new Date().getFullYear();
 
 
@@ -1406,6 +1433,7 @@ function route(){
   if(currentProject){ const pp = PROJECTS.find(x => x.id === currentProject); document.title = (i ? pp.en_t : pp.ar_t) + (i ? " | Ali Samir Safi" : " | علي سمير صافي"); }
 }
 window.addEventListener("hashchange", route);
+window.SITE_API = { lists: () => ({SKILLS, TIMELINE, PUBS, CERTS, EVENTS}), setList: (name, arr) => { const t = {SKILLS, TIMELINE, PUBS, CERTS, EVENTS}[name]; t.splice(0, t.length, ...arr); renderSkills(); renderLists(); } };
 fetch("content/posts.json", {cache:"no-store"}).then(r => r.ok ? r.json() : []).catch(() => []).then(d => { POSTS = Array.isArray(d) ? d : []; renderPosts(); route(); });
 
 /* ---------- contact form (Netlify Forms) ---------- */
@@ -1536,5 +1564,7 @@ setLang(urlLang === "en" || urlLang === "ar" ? urlLang : (store.get("lang") || "
 })();
 </script>
 <script src="assets/analytics.js" defer></script>
+<script>/* the pencil editor loads only for someone signed in to /admin; visitors never download it */
+try{ if(localStorage.getItem("decap-cms-user")){ const e=document.createElement("script"); e.src="assets/site-editor.js"; e.defer=true; document.body.appendChild(e); } }catch(e){}</script>
 </body>
 </html>

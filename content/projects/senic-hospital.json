@@ -1,0 +1,23 @@
+{
+  "id": "senic-hospital",
+  "draft": false,
+  "order": 70,
+  "c": "stat",
+  "when": "Spring 2025",
+  "ar_t": "انحدار عمليات المستشفيات (SENIC)",
+  "en_t": "Hospital Operations Regression (SENIC)",
+  "ar": "مقارنة نماذج انحدار ومجموعات متنبئات وتشخيصات النماذج لمقاييس تشغيل المستشفيات باستخدام R.",
+  "en": "Compared regression models, predictor subsets and diagnostics for hospital operations measures in R.",
+  "hl": [],
+  "tools": [
+    "R",
+    "RStudio"
+  ],
+  "tags": [
+    "R",
+    "Model selection",
+    "Diagnostics"
+  ],
+  "imgs": [],
+  "url": ""
+}

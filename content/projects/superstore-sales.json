@@ -1,0 +1,25 @@
+{
+  "id": "superstore-sales",
+  "draft": false,
+  "order": 20,
+  "c": "bi",
+  "when": "Live",
+  "ar_t": "تحليل مبيعات Super Store والتنبؤ بها",
+  "en_t": "Super Store Sales Analytics & Forecasting",
+  "ar": "مؤشرات أداء تفاعلية للمبيعات والأرباح والعملاء والطلبات، مع الاتجاهات السنوية والتقسيم حسب الفئة والمنطقة والقطاع وطريقة الشحن، وخريطة مبيعات جغرافية وعروض للتنبؤ.",
+  "en": "Interactive KPIs for sales, profit, customers and orders, with yearly trends and breakdowns by category, region, segment and shipping mode, plus a geographic sales map and forecasting views.",
+  "hl": [],
+  "tools": [
+    "Power BI",
+    "Excel"
+  ],
+  "tags": [
+    "Power BI",
+    "KPIs",
+    "Forecasting"
+  ],
+  "imgs": [
+    "/assets/projects/superstore-1.jpg"
+  ],
+  "url": "https://app.powerbi.com/view?r=eyJrIjoiMDVmZGUyMzEtMmU1ZS00MDc5LTljN2MtMTkwMDRlMWQzMDUxIiwidCI6Ijk3YTkyYjA0LTRjODctNDM0MS05YjA4LWQ4MDUxZWY4ZGNlMiIsImMiOjh9"
+}

@@ -79,6 +79,7 @@
       var proto = nav.querySelector('[class*="-AppHeaderNavLink"]');
       var a = el('<li><a class="ali-nav-dash ' + (proto ? proto.className.replace(/\S*buttonActive\S*/g, "") : "") + '" href="/admin/dashboard.html">' + ICON.chart + "<span>الإحصاءات</span></a></li>");
       nav.appendChild(a);
+      nav.appendChild(el('<li><a class="ali-nav-dash ' + (proto ? proto.className.replace(/\S*buttonActive\S*/g, "") : "") + '" href="/?edit=1" target="_blank" rel="noopener">' + ICON.pen + "<span>تعديل الموقع</span></a></li>"));
     }
     // user chip + theme switch, in the top bar and in the editor toolbar
     document.querySelectorAll('[class*="-SettingsWrapper"]').forEach(function (w) {

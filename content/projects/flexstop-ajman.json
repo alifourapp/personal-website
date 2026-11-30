@@ -1,0 +1,23 @@
+{
+  "id": "flexstop-ajman",
+  "draft": false,
+  "order": 40,
+  "c": "ai",
+  "when": "Hackathon",
+  "ar_t": "FlexStop عجمان: منصة تخطيط نقل بمساعدة الذكاء الاصطناعي",
+  "en_t": "FlexStop Ajman: AI-assisted transport planning",
+  "ar": "ضمن هاكاثون هيئة النقل في عجمان: نموذج انحدار خطي مبني من الصفر للتنبؤ بالطلب على النقل، ومحرك مطابقة جغرافي بصيغة Haversine، ولوحة Leaflet بخرائط حرارية للطلب وفجوات التغطية.",
+  "en": "Ajman Transport Authority Hackathon: a from-scratch linear regression for transit demand, a Haversine geospatial matching engine, and a Leaflet dashboard with demand heatmaps and coverage gaps.",
+  "hl": [],
+  "tools": [
+    "Python",
+    "Leaflet"
+  ],
+  "tags": [
+    "Regression",
+    "Geospatial",
+    "Leaflet"
+  ],
+  "imgs": [],
+  "url": ""
+}

@@ -1,0 +1,27 @@
+{
+  "id": "customer-lifetime-value",
+  "draft": false,
+  "order": 90,
+  "c": "stat",
+  "when": "Fall 2024",
+  "ar_t": "التنبؤ بالقيمة الدائمة للعميل",
+  "en_t": "Customer Lifetime Value Prediction",
+  "ar": "تحليل 10,000 سجل اشتراك، ومعالجة القيم المفقودة، وتقييم نماذج الانحدار لتحديد العوامل المؤثرة في قيمة العميل.",
+  "en": "Analysed 10,000 subscription records, handled missing values and evaluated regression models to find the drivers of customer value.",
+  "hl": [],
+  "tools": [
+    "R",
+    "RStudio",
+    "Tableau"
+  ],
+  "tags": [
+    "EDA",
+    "Missing data",
+    "Regression"
+  ],
+  "imgs": [
+    "/assets/projects/clv-1.jpg",
+    "/assets/projects/clv-2.jpg"
+  ],
+  "url": ""
+}

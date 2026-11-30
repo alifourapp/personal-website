@@ -1,0 +1,22 @@
+{
+  "id": "telecom-clv",
+  "draft": false,
+  "order": 80,
+  "c": "stat",
+  "when": "Dec 2024",
+  "ar_t": "انحدار القيمة الدائمة لعملاء الاتصالات",
+  "en_t": "Telecom CLV Regression",
+  "ar": "تحليل سجلات العملاء باختبارات الفرضيات والانحدار المتعدد.",
+  "en": "Analysed customer records with hypothesis testing and multiple regression.",
+  "hl": [],
+  "tools": [
+    "R",
+    "RStudio"
+  ],
+  "tags": [
+    "Hypothesis testing",
+    "Multiple regression"
+  ],
+  "imgs": [],
+  "url": ""
+}

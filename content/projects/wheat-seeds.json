@@ -1,0 +1,23 @@
+{
+  "id": "wheat-seeds",
+  "draft": false,
+  "order": 60,
+  "c": "stat",
+  "when": "Spring 2026",
+  "ar_t": "تصنيف وتجميع بذور القمح",
+  "en_t": "Wheat Seeds Classification & Clustering",
+  "ar": "تطبيق PCA وK-means والتجميع الهرمي وMANOVA وLDA والانحدار اللوجستي متعدد الحدود.",
+  "en": "Applied PCA, K-means, hierarchical clustering, MANOVA, LDA and multinomial logistic regression.",
+  "hl": [],
+  "tools": [
+    "R",
+    "RStudio"
+  ],
+  "tags": [
+    "K-means",
+    "MANOVA",
+    "LDA"
+  ],
+  "imgs": [],
+  "url": ""
+}

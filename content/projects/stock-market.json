@@ -1,0 +1,23 @@
+{
+  "id": "stock-market",
+  "draft": false,
+  "order": 50,
+  "c": "stat",
+  "when": "Spring 2026",
+  "ar_t": "تحليل متعدد المتغيرات لسوق الأسهم",
+  "en_t": "Stock Market Multivariate Analysis",
+  "ar": "تحليل العوائد اليومية لـ 101 سهم باستخدام الارتباط وتحليل المكونات الرئيسية والتحليل العاملي والتجميع، وتحديد أنماط مشتركة في قطاعات المال والطاقة والتقنية.",
+  "en": "Daily returns for 101 stocks analysed with correlation, PCA, factor analysis and clustering, revealing shared sector patterns in finance, energy and technology.",
+  "hl": [],
+  "tools": [
+    "R",
+    "RStudio"
+  ],
+  "tags": [
+    "PCA",
+    "Factor analysis",
+    "Clustering"
+  ],
+  "imgs": [],
+  "url": ""
+}

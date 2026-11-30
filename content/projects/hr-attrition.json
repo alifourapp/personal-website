@@ -1,0 +1,46 @@
+{
+  "id": "hr-attrition",
+  "draft": false,
+  "order": 10,
+  "c": "bi",
+  "when": "Live",
+  "ar_t": "لوحة تحليل استقالات الموظفين",
+  "en_t": "HR Employee Attrition Analytics",
+  "ar": "لوحة Power BI مبنية على نموذج بيانات Star Schema بدل جدول واحد مسطّح، تعرض استقالات الموظفين وخصائص القوى العاملة وأنماط الدوران وتكلفتها على العمل: من يغادر، ولماذا، وكم يكلّف ذلك.",
+  "en": "A Power BI dashboard on a star-schema model, not a single flat table, reporting attrition, workforce traits, turnover patterns and their business cost: who is leaving, why, and what it costs.",
+  "hl": [
+    {
+      "ar": "1,470 سجل موظف، أُعيد تنظيمها من ملف CSV واحد إلى نموذج Star Schema: جدول حقائق، و4 جداول أبعاد، وجدول مخصص للمقاييس.",
+      "en": "1,470 employee records remodeled from one flat CSV into a star schema: 1 fact table, 4 dimension tables and a dedicated measures table."
+    },
+    {
+      "ar": "24 مقياس DAX مصنفة: مؤشرات أساسية، والتكلفة والتعويضات، وتحليل الأسباب الجذرية، والذكاء الزمني.",
+      "en": "24 DAX measures grouped into core metrics, cost & compensation, root-cause analysis and time intelligence."
+    },
+    {
+      "ar": "4 صفحات: نظرة تنفيذية، والتحليل الديموغرافي، وتحليل الأسباب الجذرية، والأداء.",
+      "en": "4 report pages: Executive Overview, Demographic Analysis, Root Cause Analysis and Performance."
+    },
+    {
+      "ar": "تنظيف البيانات في Power Query: حذف أعمدة بلا تباين، وتوحيد التصنيفات، واشتقاق الفئات العمرية وشرائح الرواتب ومدة الخدمة.",
+      "en": "Power Query cleaning: dropped zero-variance columns, normalized labels, derived age groups, salary bands and tenure groups."
+    }
+  ],
+  "tools": [
+    "Power BI",
+    "Power Query",
+    "DAX"
+  ],
+  "tags": [
+    "Power BI",
+    "Star schema",
+    "IBM HR"
+  ],
+  "imgs": [
+    "/assets/projects/hr-1.jpg",
+    "/assets/projects/hr-2.jpg",
+    "/assets/projects/hr-3.jpg",
+    "/assets/projects/hr-4.jpg"
+  ],
+  "url": "https://app.powerbi.com/view?r=eyJrIjoiNTBhYWFlODMtYjYzMy00MmE1LTljMjktYTBiN2FmZTg0Y2Y2IiwidCI6Ijk3YTkyYjA0LTRjODctNDM0MS05YjA4LWQ4MDUxZWY4ZGNlMiIsImMiOjh9&pageName=5fe07233ac08a6216b03"
+}

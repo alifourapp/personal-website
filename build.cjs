@@ -73,6 +73,18 @@ projects.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 projects.forEach(p => { delete p.order; if (!p.hl.length) delete p.hl; if (!p.url) delete p.url; });
 fs.writeFileSync(path.join(__dirname, "content", "projects.json"), JSON.stringify(projects, null, 1));
 
+// Texts edited on the site with the pencil icons: content/site-text.json -> injected into index.html
+const stFile = path.join(__dirname, "content", "site-text.json"), idx = path.join(__dirname, "index.html");
+if (fs.existsSync(stFile)) {
+  try {
+    const st = JSON.parse(fs.readFileSync(stFile, "utf8"));
+    const json = JSON.stringify(st).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+    const html = fs.readFileSync(idx, "utf8");
+    const marker = "window.SITE_TEXT = {}; /*SITE_TEXT_INJECT*/";
+    if (html.includes(marker)) { fs.writeFileSync(idx, html.replace(marker, () => "window.SITE_TEXT = " + json + ";")); console.log("site-text.json: injected"); }
+  } catch (e) { console.warn("site-text.json skipped (not valid JSON): " + e.message); }
+}
+
 // Small file for the dashboard at /admin/dashboard.html
 fs.writeFileSync(path.join(__dirname, "content", "build-info.json"), JSON.stringify({
   built_at: new Date().toISOString(),
