@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة الإحصاءات | علي سمير صافي</title>
+<link rel="icon" href="/assets/profile.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{ --bg:#EDF0F5; --card:rgba(255,255,255,.78); --ink:#141B2B; --muted:#526079; --faint:#7D879C; --line:#dbe2ec; --accent:#1E4FA0; --accent-soft:#e6edf8; --good:#1a7f45; --warn:#a86500; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#0C111C; --card:rgba(22,30,46,.85); --ink:#E5EAF3; --muted:#9AA6BC; --faint:#6E7A90; --line:#243049; --accent:#8DB5F5; --accent-soft:#18243a; --good:#5fd08f; --warn:#f0b35a; } }
+*{ box-sizing:border-box }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif; line-height:1.6;
+  background-image:radial-gradient(900px 500px at 90% -10%, rgba(62,143,196,.18), transparent 60%), radial-gradient(700px 400px at 0% 0%, rgba(30,79,160,.12), transparent 60%); min-height:100vh }
+a{ color:var(--accent) }
+.wrap{ max-width:1180px; margin:0 auto; padding:28px 22px 60px }
+header{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px }
+header h1{ font-size:26px; margin:0 } header p{ margin:2px 0 0; color:var(--muted); font-size:14px }
+.btns{ display:flex; gap:10px; flex-wrap:wrap }
+.btn{ display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-weight:600; font-size:14px; cursor:pointer; font-family:inherit; transition:transform .15s, box-shadow .15s }
+.btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(20,27,43,.1) }
+.btn.primary{ background:var(--accent); color:#fff; border-color:transparent } @media (prefers-color-scheme: dark){ .btn.primary{ color:#0C111C } }
+.card{ background:var(--card); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:18px; padding:18px 20px }
+.kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:16px }
+.kpi .l{ color:var(--muted); font-size:13px; font-weight:600 } .kpi .n{ font-size:32px; font-weight:700; line-height:1.2; margin:6px 0 2px; font-variant-numeric:tabular-nums }
+.kpi .s{ color:var(--faint); font-size:12.5px }
+.grid2{ display:grid; grid-template-columns:1.25fr 1fr; gap:16px; margin-bottom:16px } @media (max-width:860px){ .grid2{ grid-template-columns:1fr } }
+h2{ font-size:17px; margin:0 0 4px } .sub{ color:var(--muted); font-size:13px; margin:0 0 14px }
+.bars{ display:flex; flex-direction:column; gap:10px }
+.bar{ display:grid; grid-template-columns:minmax(120px,38%) 1fr; gap:10px; align-items:center; font-size:14px }
+.bar .t{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.bar .track{ position:relative; height:22px; border-radius:6px }
+.bar .fill{ height:100%; min-width:3px; background:var(--accent); border-radius:4px; transition:width .6s ease }
+.bar .v{ position:absolute; inset-block:0; display:flex; align-items:center; font-weight:600; font-size:13px; font-variant-numeric:tabular-nums; padding-inline:8px }
+.bar:hover .fill{ filter:brightness(1.12) }
+table{ width:100%; border-collapse:collapse; font-size:14px }
+th,td{ text-align:start; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:middle }
+th{ color:var(--muted); font-size:12.5px; font-weight:600 } td.num{ font-variant-numeric:tabular-nums; font-weight:600 }
+tr:hover td{ background:var(--accent-soft) }
+.pill{ display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; background:var(--accent-soft); color:var(--accent); margin-inline-end:4px }
+.pill.miss{ background:transparent; color:var(--warn); border:1px dashed var(--warn) }
+.tags{ display:flex; flex-wrap:wrap; gap:8px } .tags span{ background:var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:13px } .tags b{ margin-inline-start:6px; color:var(--accent) }
+.note{ font-size:13px; color:var(--muted); border-inline-start:3px solid var(--warn); padding:8px 12px; background:var(--accent-soft); border-radius:8px; margin-top:10px }
+.links{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px }
+.links a.card{ text-decoration:none; color:var(--ink); transition:transform .15s } .links a.card:hover{ transform:translateY(-2px) }
+.links b{ display:block; margin-bottom:4px } .links span{ color:var(--muted); font-size:13px }
+.real{ font-size:11.5px; font-weight:600; color:var(--good) } .na{ color:var(--faint) }
+.muted{ color:var(--muted) } .scroll{ overflow-x:auto }
+footer{ color:var(--faint); font-size:12.5px; margin-top:22px }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>لوحة الإحصاءات</h1>
+      <p>أرقام حقيقية من موقعك. لا توجد أي أرقام تجريبية في هذه الصفحة.</p>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="/admin/#/collections/blog/new">＋ مقال جديد</a>
+      <a class="btn" href="/admin/">صفحة المقالات</a>
+      <a class="btn" href="/" target="_blank" rel="noopener">فتح الموقع ↗</a>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card kpi"><div class="l">المقالات المنشورة</div><div class="n" id="kPosts">…</div><div class="s" id="kPostsS"></div></div>
+    <div class="card kpi"><div class="l">المسودات</div><div class="n" id="kDrafts">…</div><div class="s">محفوظة ولا تظهر للزوار</div></div>
+    <div class="card kpi"><div class="l">مجموع الإعجابات</div><div class="n" id="kLikes">…</div><div class="s" id="kLikesS">من زر الإعجاب في المقالات</div></div>
+    <div class="card kpi"><div class="l">زيارات الموقع</div><div class="n" id="kVisits">…</div><div class="s" id="kVisitsS"></div></div>
+    <div class="card kpi"><div class="l">آخر مقال</div><div class="n" id="kLast">…</div><div class="s" id="kLastS"></div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>الإعجابات لكل مقال</h2><p class="sub">مرتبة من الأكثر إلى الأقل</p>
+      <div class="bars" id="likesBars"><span class="muted">جارٍ التحميل…</span></div>
+    </div>
+    <div class="card">
+      <h2>الزيارات لكل مقال</h2><p class="sub">من GoatCounter</p>
+      <div class="bars" id="visitBars"><span class="muted">جارٍ التحميل…</span></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>كل المقالات</h2><p class="sub">اضغط على العنوان لتعديل المقال</p>
+    <div class="scroll"><table>
+      <thead><tr><th>المقال</th><th>التاريخ</th><th>اللغات</th><th>وقت القراءة</th><th>الإعجابات</th><th>الزيارات</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="muted">جارٍ التحميل…</td></tr></tbody>
+    </table></div>
+    <div id="draftList"></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>الوسوم الأكثر استخدامًا</h2><p class="sub">في النسخة العربية من المقالات</p>
+      <div class="tags" id="tags"></div>
+    </div>
+    <div class="card">
+      <h2>إعدادات سريعة</h2><p class="sub">على هذا المتصفح فقط</p>
+      <button class="btn" id="skipBtn" type="button"></button>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">فعّلها على أجهزتك حتى لا تُحسب زياراتك أنت ضمن الإحصاءات.</p>
+    </div>
+  </section>
+
+  <h2 style="margin:6px 0 12px">بيانات موجودة في خدمات أخرى</h2>
+  <section class="links">
+    <a class="card" href="https://app.netlify.com/sites/superb-kitten-c115ec/forms" target="_blank" rel="noopener"><b>رسائل التواصل ↗</b><span>تُقرأ من Netlify، في صفحة Forms. لا يمكن عرضها هنا دون مفتاح سري، ولذلك لم نضعها.</span></a>
+    <a class="card" href="https://github.com/alifourapp/personal-website/discussions" target="_blank" rel="noopener"><b>التعليقات ↗</b><span>تعليقات المقالات محفوظة في GitHub Discussions بعد تفعيل Giscus.</span></a>
+    <a class="card" id="gcLink" href="https://www.goatcounter.com" target="_blank" rel="noopener"><b>تفاصيل الزيارات ↗</b><span>الدول والأجهزة ومصادر الزيارات في لوحة GoatCounter.</span></a>
+    <a class="card" href="https://app.netlify.com/sites/superb-kitten-c115ec/deploys" target="_blank" rel="noopener"><b>سجل النشر ↗</b><span>هل نجح آخر نشر؟ ومتى ظهر آخر مقال؟</span></a>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>window.GOATCOUNTER_NO_TRACK = true;</script>
+<script src="/assets/analytics.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = n => Number(n).toLocaleString("ar-EG");
+const LIVE = !/localhost|127\.0\.0\.1|^$/.test(location.hostname);
+const GC = (window.GOATCOUNTER_CODE || "").trim();
+const getJSON = (u, opt) => fetch(u, Object.assign({ cache: "no-store" }, opt)).then(r => r.ok ? r.json() : Promise.reject(r.status));
+const fmtDate = d => { const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" }); };
+const words = t => String(t || "").replace(/[#>*_`\[\]()!-]/g, " ").split(/\s+/).filter(Boolean).length;
+const title = p => (p.ar && p.ar.title) || (p.en && p.en.title) || p.slug;
+
+function bars(el, items, unit) {
+  const max = Math.max(1, ...items.map(i => i.v));
+  if (!items.length) { el.innerHTML = '<span class="muted">لا توجد بيانات بعد.</span>'; return; }
+  el.innerHTML = items.map(i => {
+    const w = (i.v / max) * 100, inside = w > 22;
+    return `<div class="bar" title="${esc(i.t)}: ${nf(i.v)} ${unit}"><span class="t">${esc(i.t)}</span>
+      <div class="track"><div class="fill" style="width:${w}%"></div>
+      <span class="v" style="${inside ? `inset-inline-start:calc(${w}% - 52px);color:#fff` : `inset-inline-start:${w}%`}">${nf(i.v)}</span></div></div>`;
+  }).join("");
+}
+
+async function likesFor(slug) {
+  if (!LIVE) return null;
+  try { const d = await getJSON("/api/likes?slug=" + encodeURIComponent(slug)); return typeof d.likes === "number" ? d.likes : null; } catch { return null; }
+}
+async function gcCount(path) { // GoatCounter public counter; 404 means no visits recorded yet
+  const r = await fetch(`https://${GC}.goatcounter.com/counter/${encodeURIComponent(path)}.json`, { cache: "no-store" });
+  if (r.status === 404) return 0;
+  if (!r.ok) throw r.status;
+  const d = await r.json(); return parseInt(String(d.count).replace(/[^\d]/g, ""), 10) || 0;
+}
+
+(async function main() {
+  const [posts, info] = await Promise.all([
+    getJSON("/content/posts.json").catch(() => []),
+    getJSON("/content/build-info.json").catch(() => null),
+  ]);
+
+  // Articles
+  $("#kPosts").textContent = nf(posts.length);
+  const ar = posts.filter(p => p.ar).length, en = posts.filter(p => p.en).length;
+  $("#kPostsS").textContent = `${nf(ar)} بالعربية · ${nf(en)} بالإنجليزية`;
+  const drafts = info && Array.isArray(info.drafts) ? info.drafts : null;
+  $("#kDrafts").innerHTML = drafts ? nf(drafts.length) : '<span class="na">—</span>';
+  if (posts[0]) {
+    const days = Math.max(0, Math.floor((Date.now() - new Date(posts[0].date)) / 864e5));
+    $("#kLast").textContent = days === 0 ? "اليوم" : `قبل ${nf(days)} يوم`;
+    $("#kLastS").textContent = title(posts[0]);
+  } else { $("#kLast").textContent = "—"; }
+
+  // Tags
+  const tc = {}; posts.forEach(p => (p.ar && p.ar.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
+  const tl = Object.entries(tc).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  $("#tags").innerHTML = tl.length ? tl.map(([t, n]) => `<span>${esc(t)}<b>${nf(n)}</b></span>`).join("") : '<span class="muted">لا توجد وسوم بعد.</span>';
+
+  // Likes and visits per post
+  const likes = await Promise.all(posts.map(p => likesFor(p.slug)));
+  let visits = posts.map(() => null), total = null, gcErr = null;
+  if (GC) {
+    try {
+      total = await gcCount("TOTAL");
+      visits = await Promise.all(posts.map(p => gcCount("/blog/" + p.slug).catch(() => null)));
+    } catch (e) { gcErr = e; }
+    $("#gcLink").href = `https://${GC}.goatcounter.com`;
+  }
+
+  const likesOk = likes.some(v => v !== null);
+  $("#kLikes").innerHTML = likesOk ? nf(likes.reduce((a, b) => a + (b || 0), 0)) : '<span class="na">—</span>';
+  if (!likesOk) $("#kLikesS").textContent = LIVE ? "تعذّر الوصول لعدّاد الإعجابات" : "تظهر على الموقع المنشور فقط";
+  bars($("#likesBars"), likesOk ? posts.map((p, i) => ({ t: title(p), v: likes[i] || 0 })).sort((a, b) => b.v - a.v) : [], "إعجاب");
+  if (!likesOk) $("#likesBars").innerHTML = '<span class="muted">تظهر الإعجابات عند فتح هذه الصفحة من موقعك المنشور.</span>';
+
+  if (!GC) {
+    $("#kVisits").innerHTML = '<span class="na">غير مفعّل</span>';
+    $("#kVisitsS").textContent = "أضف رمز GoatCounter لتفعيله";
+    $("#visitBars").innerHTML = '<div class="note">عدّاد الزيارات غير مفعّل بعد. أنشئ حسابًا مجانيًا في GoatCounter واكتب رمزه في الملف <b>assets/analytics.js</b> (الخطوات في README-AR.md). لن نعرض أي رقم قبل ذلك.</div>';
+  } else if (gcErr !== null) {
+    $("#kVisits").innerHTML = '<span class="na">—</span>';
+    $("#kVisitsS").textContent = "تعذّرت قراءة الأرقام";
+    $("#visitBars").innerHTML = '<div class="note">العدّاد يعمل، لكن قراءة الأرقام هنا تحتاج تفعيل خيار <b>Allow adding visitor counts on your website</b> في إعدادات GoatCounter (Settings). وإلى ذلك الحين تجد الأرقام في لوحة GoatCounter نفسها.</div>';
+  } else {
+    $("#kVisits").textContent = nf(total);
+    $("#kVisitsS").textContent = "كل الصفحات، منذ تفعيل العدّاد";
+    bars($("#visitBars"), posts.map((p, i) => ({ t: title(p), v: visits[i] || 0 })).sort((a, b) => b.v - a.v), "زيارة");
+  }
+
+  // Table
+  const cell = v => v === null ? '<span class="na">—</span>' : nf(v);
+  $("#rows").innerHTML = posts.length ? posts.map((p, i) => {
+    const mins = Math.max(1, Math.round(words(p.ar ? p.ar.body : p.en && p.en.body) / 200));
+    return `<tr>
+      <td><a href="/admin/#/collections/blog/entries/${encodeURIComponent(p.slug)}">${esc(title(p))}</a></td>
+      <td>${esc(fmtDate(p.date))}</td>
+      <td>${p.ar ? '<span class="pill">ع</span>' : '<span class="pill miss" title="لا توجد نسخة عربية">ع</span>'}${p.en ? '<span class="pill">EN</span>' : '<span class="pill miss" title="لا توجد نسخة إنجليزية">EN</span>'}</td>
+      <td>${nf(mins)} د</td>
+      <td class="num">${cell(likes[i])}</td>
+      <td class="num">${cell(visits[i])}</td>
+      <td><a href="/#post-${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">عرض ↗</a></td></tr>`;
+  }).join("") : '<tr><td colspan="7" class="muted">لا توجد مقالات منشورة بعد.</td></tr>';
+  if (drafts && drafts.length) $("#draftList").innerHTML = `<p class="sub" style="margin-top:14px">المسودات: ${drafts.map(d => `<a href="/admin/#/collections/blog/entries/${encodeURIComponent(d.slug)}">${esc((d.ar && d.ar.title) || (d.en && d.en.title) || d.slug)}</a>`).join(" · ")}</p>`;
+
+  $("#foot").textContent = info && info.built_at ? `آخر تحديث للموقع: ${new Date(info.built_at).toLocaleString("ar-EG")}` : "";
+})();
+
+// Don't count my own visits (GoatCounter reads this flag from the browser)
+function paintSkip() { const on = localStorage.getItem("skipgc") === "t"; $("#skipBtn").textContent = on ? "✓ زياراتي لا تُحسب على هذا المتصفح" : "لا تحسب زياراتي"; }
+$("#skipBtn").onclick = () => { localStorage.getItem("skipgc") === "t" ? localStorage.removeItem("skipgc") : localStorage.setItem("skipgc", "t"); paintSkip(); };
+paintSkip();
+</script>
+</body>
+</html>

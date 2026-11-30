@@ -6,3 +6,13 @@
   for = "/content/posts.json"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/content/build-info.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

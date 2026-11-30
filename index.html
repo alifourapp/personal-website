@@ -1354,7 +1354,7 @@ function showPost(slug){
 
 /* ---------- article engagement: likes (Netlify Function) + comments (Giscus) ---------- */
 // After deploying, fill these from https://giscus.app (repo must be public with Discussions on).
-const GISCUS = { repo: "AliSamirSafi1/personal-website", repoId: "", category: "Announcements", categoryId: "" };
+const GISCUS = { repo: "alifourapp/personal-website", repoId: "", category: "Announcements", categoryId: "" };
 const LIVE = !/claude|localhost|127\.0\.0\.1|^$/.test(location.hostname);
 function renderSide(slug){
   const others = POSTS.filter(x => x.slug !== slug).slice(0, 4);
@@ -1535,5 +1535,6 @@ setLang(urlLang === "en" || urlLang === "ar" ? urlLang : (store.get("lang") || "
 
 })();
 </script>
+<script src="assets/analytics.js" defer></script>
 </body>
 </html>

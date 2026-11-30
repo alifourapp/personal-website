@@ -1,13 +1,23 @@
-# Decap CMS: the blog editor at /admin
-# Login is with your GitHub account (through Netlify). Change "repo" to your repository.
+# Decap CMS: صفحة كتابة المقالات على /admin
+# الدخول بحساب GitHub (عبر Netlify). لا تغيّر السطر repo إلا إذا غيّرت اسم المستودع.
 backend:
   name: github
   repo: alifourapp/personal-website
   branch: main
+  commit_messages:
+    create: "مقال جديد: {{slug}}"
+    update: "تعديل مقال: {{slug}}"
+    delete: "حذف مقال: {{slug}}"
+    uploadMedia: "رفع صورة: {{path}}"
+    deleteMedia: "حذف صورة: {{path}}"
+
+site_url: https://superb-kitten-c115ec.netlify.app
+display_url: https://superb-kitten-c115ec.netlify.app
+logo_url: /assets/profile.jpg
+locale: ar
 
 media_folder: assets/uploads
 public_folder: /assets/uploads
-locale: ar
 
 i18n:
   structure: multiple_folders
@@ -16,26 +26,77 @@ i18n:
 
 collections:
   - name: blog
-    label: "المدونة / Blog"
-    label_singular: "مقال / Post"
+    label: "المقالات"
+    label_singular: "مقال جديد"
+    description: "اكتب المقال بالعربية أولًا، ثم اختر English من أعلى المحرر لكتابة النسخة الإنجليزية. الحقول المكتوب بجانبها (مشترك) تُكتب مرة واحدة فقط للغتين."
     folder: content/blog
     create: true
+    delete: true
     i18n: true
     extension: md
     format: frontmatter
     identifier_field: title
     slug: "{{fields.url}}"
-    summary: "{{title}} · {{date}}"
+    preview_path: "#post-{{fields.url}}"
+    summary: "{{title}} · {{date | date('YYYY/MM/DD')}}{{draft | ternary(' · مسودة', '')}}"
     sortable_fields: [date, title]
+    view_filters:
+      - {label: "المسودات فقط", field: draft, pattern: true}
+    view_groups:
+      - {label: "السنة", field: date, pattern: '\d{4}'}
     fields:
-      - label: "رابط المقال بالإنجليزية (حروف صغيرة وشرطات، مثل my-first-post)"
+      - label: "العنوان"
+        name: title
+        widget: string
+        i18n: true
+        hint: "عنوان واضح وقصير، يُفضّل أقل من 70 حرفًا."
+
+      - label: "رابط المقال (مشترك)"
         name: url
         widget: string
         i18n: duplicate
-        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات فقط"]
-      - {label: "العنوان / Title", name: title, widget: string, i18n: true}
-      - {label: "التاريخ / Date", name: date, widget: datetime, i18n: duplicate}
-      - {label: "صورة الغلاف / Cover image", name: cover, widget: image, i18n: duplicate, required: false}
-      - {label: "الوسوم / Tags", name: tags, widget: list, i18n: true, required: false}
-      - {label: "ملخص قصير / Summary", name: summary, widget: text, i18n: true, required: false}
-      - {label: "نص المقال / Body", name: body, widget: markdown, i18n: true}
+        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط، مثل: power-bi-tips. يصبح الرابط: موقعك/#post-power-bi-tips. لا تغيّره بعد النشر حتى لا تضيع الإعجابات والزيارات."
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات فقط، بدون مسافات"]
+
+      - label: "تاريخ النشر (مشترك)"
+        name: date
+        widget: datetime
+        i18n: duplicate
+        hint: "المقالات تُرتّب في الموقع من الأحدث إلى الأقدم حسب هذا التاريخ."
+
+      - label: "مسودة؟ (مشترك)"
+        name: draft
+        widget: boolean
+        i18n: duplicate
+        default: false
+        required: false
+        hint: "فعّله لحفظ المقال دون أن يظهر في الموقع. أطفئه عندما يصبح جاهزًا للقراء."
+
+      - label: "صورة الغلاف (مشترك)"
+        name: cover
+        widget: image
+        i18n: duplicate
+        required: false
+        choose_url: true
+        hint: "صورة أفقية، والأفضل 1600×900 بكسل وأقل من 500 كيلوبايت."
+
+      - label: "ملخص قصير"
+        name: summary
+        widget: text
+        i18n: true
+        required: false
+        hint: "جملة أو جملتان تظهران في بطاقة المقال. الأفضل بين 80 و200 حرف."
+
+      - label: "الوسوم"
+        name: tags
+        widget: list
+        i18n: true
+        required: false
+        hint: "افصل بين الوسوم بفاصلة، مثل: Power BI, إحصاء"
+
+      - label: "نص المقال"
+        name: body
+        widget: markdown
+        i18n: true
+        modes: [rich_text, raw]
+        hint: "استخدم (عنوان 2) للعناوين الفرعية. لإضافة صورة داخل النص اضغط + ثم Image."

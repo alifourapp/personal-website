@@ -2,7 +2,7 @@
 // Netlify runs this on every deploy (see netlify.toml). No dependencies needed.
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "content", "blog");
-const posts = {};
+const posts = {}, drafts = {};
 
 function parse(text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -36,6 +36,11 @@ for (const lang of ["ar", "en"]) {
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".md"))) {
     const slug = f.replace(/\.md$/, "");
     const d = parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    if (String(d.draft) === "true") { // drafts stay out of the site, but the dashboard lists them
+      drafts[slug] = drafts[slug] || { slug, date: d.date || "" };
+      drafts[slug][lang] = { title: d.title || slug };
+      continue;
+    }
     posts[slug] = posts[slug] || { slug, date: d.date || "", cover: "" };
     if (d.cover && !posts[slug].cover) posts[slug].cover = d.cover;
     if (d.date && !posts[slug].date) posts[slug].date = d.date;
@@ -44,4 +49,10 @@ for (const lang of ["ar", "en"]) {
 }
 const list = Object.values(posts).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 fs.writeFileSync(path.join(__dirname, "content", "posts.json"), JSON.stringify(list, null, 1));
-console.log(`posts.json: ${list.length} post(s)`);
+// Small file for the dashboard at /admin/dashboard.html
+fs.writeFileSync(path.join(__dirname, "content", "build-info.json"), JSON.stringify({
+  built_at: new Date().toISOString(),
+  posts: list.length,
+  drafts: Object.values(drafts).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+}, null, 1));
+console.log(`posts.json: ${list.length} post(s), ${Object.keys(drafts).length} draft(s)`);
