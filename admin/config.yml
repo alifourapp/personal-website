@@ -1,0 +1,41 @@
+# Decap CMS: the blog editor at /admin
+# Login is with your GitHub account (through Netlify). Change "repo" to your repository.
+backend:
+  name: github
+  repo: AliSamirSafi1/personal-website
+  branch: main
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+locale: ar
+
+i18n:
+  structure: multiple_folders
+  locales: [ar, en]
+  default_locale: ar
+
+collections:
+  - name: blog
+    label: "المدونة / Blog"
+    label_singular: "مقال / Post"
+    folder: content/blog
+    create: true
+    i18n: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    slug: "{{fields.url}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - label: "رابط المقال بالإنجليزية (حروف صغيرة وشرطات، مثل my-first-post)"
+        name: url
+        widget: string
+        i18n: duplicate
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات فقط"]
+      - {label: "العنوان / Title", name: title, widget: string, i18n: true}
+      - {label: "التاريخ / Date", name: date, widget: datetime, i18n: duplicate}
+      - {label: "صورة الغلاف / Cover image", name: cover, widget: image, i18n: duplicate, required: false}
+      - {label: "الوسوم / Tags", name: tags, widget: list, i18n: true, required: false}
+      - {label: "ملخص قصير / Summary", name: summary, widget: text, i18n: true, required: false}
+      - {label: "نص المقال / Body", name: body, widget: markdown, i18n: true}

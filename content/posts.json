@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "ai-in-data-analysis",
+  "date": "2026-11-28T16:00:00.000Z",
+  "cover": "/assets/uploads/ai-data-analysis.jpg",
+  "ar": {
+   "title": "كيف يغيّر الذكاء الاصطناعي طريقة تحليل البيانات",
+   "summary": "من تنظيف البيانات إلى كتابة التقارير، أين يساعد الذكاء الاصطناعي المحلل فعلًا، وأين يبقى الحكم البشري ضروريًا.",
+   "tags": [
+    "ذكاء اصطناعي",
+    "تحليل البيانات",
+    "أتمتة"
+   ],
+   "body": "لم يعد الذكاء الاصطناعي مجرد موضوع نقرأ عنه، بل أصبح أداة يومية في عمل محلل البيانات. لكن قيمته الحقيقية لا تأتي من استبدال المحلل، بل من تسريع الخطوات المتكررة حتى يتفرغ المحلل للأسئلة المهمة.\n\n## أين يساعد الذكاء الاصطناعي؟\n\n**1. تنظيف البيانات وتجهيزها.** يستهلك تجهيز البيانات جزءًا كبيرًا من وقت أي مشروع. يمكن للنماذج الحديثة اقتراح طرق لمعالجة القيم المفقودة، واكتشاف القيم الشاذة، وتوحيد صيغ التواريخ والنصوص.\n\n**2. كتابة الكود.** بدل البحث الطويل عن طريقة كتابة دالة في R أو استعلام SQL معقد، يساعد المساعد الذكي في كتابة مسودة أولى من الكود، ثم يراجعها المحلل ويختبرها.\n\n**3. الاستكشاف الأولي.** يمكن طرح أسئلة بلغة طبيعية على البيانات للحصول على ملخصات ورسوم سريعة، تساعد في تحديد الاتجاه قبل التحليل المعمّق.\n\n**4. التقارير.** تحويل النتائج الإحصائية إلى لغة واضحة يفهمها غير المتخصصين، مع الحفاظ على دقة الأرقام.\n\n## أين يبقى المحلل ضروريًا؟\n\n- **فهم سياق البيانات:** النموذج لا يعرف كيف جُمعت البيانات ولا ما هي قيودها.\n- **اختيار النموذج الإحصائي المناسب** والتحقق من افتراضاته.\n- **التحقق من النتائج:** أي رقم يخرج من أداة ذكية يجب مراجعته قبل الاعتماد عليه.\n\n```r\n# مثال: فحص سريع للقيم المفقودة قبل أي تحليل\ncolSums(is.na(data))\n```\n\n> الخلاصة: الذكاء الاصطناعي يسرّع الطريق، لكن المحلل هو من يحدد الوجهة.\n\n*هذا مقال تجريبي لعرض شكل المدونة، ويمكنك تعديله أو حذفه من صفحة الإدارة.*"
+  },
+  "en": {
+   "title": "How AI is changing the way we analyze data",
+   "summary": "From data cleaning to reporting, where AI genuinely helps the analyst, and where human judgment still matters.",
+   "tags": [
+    "AI",
+    "Data analysis",
+    "Automation"
+   ],
+   "body": "AI is no longer just something we read about. It has become an everyday tool for data analysts. Its real value is not replacing the analyst, but speeding up repetitive steps so the analyst can focus on the questions that matter.\n\n## Where does AI help?\n\n**1. Cleaning and preparing data.** Data preparation takes a large share of any project. Modern models can suggest how to handle missing values, flag outliers, and standardize dates and text.\n\n**2. Writing code.** Instead of searching for how to write an R function or a complex SQL query, an AI assistant can draft the code, which the analyst then reviews and tests.\n\n**3. First-pass exploration.** You can ask questions about the data in plain language and get quick summaries and charts that point the way before deeper analysis.\n\n**4. Reporting.** Turning statistical results into clear language for non-specialists, while keeping the numbers accurate.\n\n## Where is the analyst still essential?\n\n- **Understanding the context:** a model doesn't know how the data was collected or what its limits are.\n- **Choosing the right statistical model** and checking its assumptions.\n- **Validating results:** any number produced by an AI tool must be checked before anyone relies on it.\n\n```r\n# Example: a quick missing-value check before any analysis\ncolSums(is.na(data))\n```\n\n> Bottom line: AI speeds up the journey, but the analyst sets the destination.\n\n*This is a sample post to show how the blog looks. You can edit or delete it from the admin page.*"
+  }
+ },
+ {
+  "slug": "welcome",
+  "date": "2026-11-28T12:00:00.000Z",
+  "cover": "",
+  "ar": {
+   "title": "مرحبًا بكم في مدونتي",
+   "summary": "مساحة أشارك فيها ملاحظاتي في الإحصاء وتحليل البيانات ولوحات المعلومات.",
+   "tags": [
+    "إحصاء",
+    "Power BI"
+   ],
+   "body": "أهلًا بكم! في هذه المدونة سأشارك ما أتعلمه وأعمل عليه في **الإحصاء وتحليل البيانات**، مثل:\n\n- النمذجة الإحصائية في R، ومنها النماذج المختلطة والانحدار.\n- بناء لوحات معلومات تفاعلية في Power BI.\n- تنظيف البيانات والتحقق منها قبل التحليل.\n\n> هذا مقال تجريبي. يمكنك تعديله أو حذفه من صفحة الإدارة."
+  },
+  "en": {
+   "title": "Welcome to my blog",
+   "summary": "A place for my notes on statistics, data analysis and dashboards.",
+   "tags": [
+    "Statistics",
+    "Power BI"
+   ],
+   "body": "Welcome! On this blog I'll share what I learn and work on in **statistics and data analytics**, such as:\n\n- Statistical modeling in R, including mixed models and regression.\n- Building interactive dashboards in Power BI.\n- Cleaning and validating data before analysis.\n\n> This is a sample post. You can edit or delete it from the admin page."
+  }
+ }
+]
