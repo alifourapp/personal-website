@@ -22,6 +22,12 @@ CMS.registerPreviewStyle(`
   .pv-check { max-width:760px; margin:0 auto 28px; background:#fff; border-radius:16px; padding:16px 22px; font-size:14px; box-shadow:0 6px 18px rgba(20,27,43,.06); }
   .pv-check b { display:block; margin-bottom:8px; font-size:15px; }
   .pv-check li { margin:4px 0; list-style:none; }
+  .pv-root { min-height:100vh; padding:1px 16px; background:#EDF0F5; }
+  .pv-dark { background:#0A0F1A; color:#E6EBF4; --ink:#E6EBF4; --muted:#9AA6BC; --accent:#8DB5F5; --line:#232F46; }
+  .pv-dark .pv, .pv-dark .pv-check { background:#141C2C; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .pv-dark .pv-tags span { background:#18253D; }
+  .pv-dark .pv-body blockquote { background:#18253D; } .pv-dark .pv-body code { background:#0F1726; }
+  .pv-dark .pv-cover { background:#0F1726; }
   .ok::before { content:"✓ "; color:#1a8a4a; font-weight:700; } .warn::before { content:"! "; color:#c27a00; font-weight:700; }
 `, { raw: true });
 
@@ -49,7 +55,8 @@ const PostPreview = createClass({
       [!draft, draft ? t("المقال مسودة ولن يظهر في الموقع", "Draft: it will not appear on the site") : t("سيظهر في الموقع بعد النشر", "Will appear on the site after publishing")],
     ];
 
-    return h("div", { dir: isAr ? "rtl" : "ltr", lang: isAr ? "ar" : "en" },
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    return h("div", { dir: isAr ? "rtl" : "ltr", lang: isAr ? "ar" : "en", className: "pv-root" + (dark ? " pv-dark" : "") },
       h("div", { className: "pv" },
         cover ? h("img", { className: "pv-cover", src: this.props.getAsset(cover).toString(), alt: "" }) : null,
         h("div", { className: "pv-in" },

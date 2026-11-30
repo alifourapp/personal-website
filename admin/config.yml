@@ -62,6 +62,7 @@ collections:
         name: date
         widget: datetime
         i18n: duplicate
+        default: "{{now}}"
         hint: "المقالات تُرتّب في الموقع من الأحدث إلى الأقدم حسب هذا التاريخ."
 
       - label: "مسودة؟ (مشترك)"

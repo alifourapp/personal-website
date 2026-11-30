@@ -6,10 +6,11 @@
 <meta name="robots" content="noindex">
 <title>لوحة الإحصاءات | علي سمير صافي</title>
 <link rel="icon" href="/assets/profile.jpg">
+<script>document.documentElement.setAttribute("data-theme", localStorage.getItem("admin-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
-:root{ --bg:#EDF0F5; --card:rgba(255,255,255,.78); --ink:#141B2B; --muted:#526079; --faint:#7D879C; --line:#dbe2ec; --accent:#1E4FA0; --accent-soft:#e6edf8; --good:#1a7f45; --warn:#a86500; }
-@media (prefers-color-scheme: dark){ :root{ --bg:#0C111C; --card:rgba(22,30,46,.85); --ink:#E5EAF3; --muted:#9AA6BC; --faint:#6E7A90; --line:#243049; --accent:#8DB5F5; --accent-soft:#18243a; --good:#5fd08f; --warn:#f0b35a; } }
+:root{ --on-bar:#fff; --bg:#EDF0F5; --card:rgba(255,255,255,.78); --ink:#141B2B; --muted:#526079; --faint:#7D879C; --line:#dbe2ec; --accent:#1E4FA0; --accent-soft:#e6edf8; --good:#1a7f45; --warn:#a86500; }
+html[data-theme="dark"]{ --on-bar:#0C111C; --bg:#0C111C; --card:rgba(22,30,46,.85); --ink:#E5EAF3; --muted:#9AA6BC; --faint:#6E7A90; --line:#243049; --accent:#8DB5F5; --accent-soft:#18243a; --good:#5fd08f; --warn:#f0b35a; }
 *{ box-sizing:border-box }
 body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif; line-height:1.6;
   background-image:radial-gradient(900px 500px at 90% -10%, rgba(62,143,196,.18), transparent 60%), radial-gradient(700px 400px at 0% 0%, rgba(30,79,160,.12), transparent 60%); min-height:100vh }
@@ -20,7 +21,7 @@ header h1{ font-size:26px; margin:0 } header p{ margin:2px 0 0; color:var(--mute
 .btns{ display:flex; gap:10px; flex-wrap:wrap }
 .btn{ display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-weight:600; font-size:14px; cursor:pointer; font-family:inherit; transition:transform .15s, box-shadow .15s }
 .btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(20,27,43,.1) }
-.btn.primary{ background:var(--accent); color:#fff; border-color:transparent } @media (prefers-color-scheme: dark){ .btn.primary{ color:#0C111C } }
+.btn.primary{ background:var(--accent); color:#fff; border-color:transparent } html[data-theme="dark"] .btn.primary{ color:#0C111C }
 .card{ background:var(--card); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:18px; padding:18px 20px }
 .kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:16px }
 .kpi .l{ color:var(--muted); font-size:13px; font-weight:600 } .kpi .n{ font-size:32px; font-weight:700; line-height:1.2; margin:6px 0 2px; font-variant-numeric:tabular-nums }
@@ -135,7 +136,7 @@ function bars(el, items, unit) {
     const w = (i.v / max) * 100, inside = w > 22;
     return `<div class="bar" title="${esc(i.t)}: ${nf(i.v)} ${unit}"><span class="t">${esc(i.t)}</span>
       <div class="track"><div class="fill" style="width:${w}%"></div>
-      <span class="v" style="${inside ? `inset-inline-start:calc(${w}% - 52px);color:#fff` : `inset-inline-start:${w}%`}">${nf(i.v)}</span></div></div>`;
+      <span class="v" style="${inside ? `inset-inline-start:calc(${w}% - 52px);color:var(--on-bar)` : `inset-inline-start:${w}%`}">${nf(i.v)}</span></div></div>`;
   }).join("");
 }
 

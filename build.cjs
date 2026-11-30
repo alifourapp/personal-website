@@ -21,8 +21,12 @@ function parse(text) {
       const fold = v[0] === ">", buf = [];
       while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1] === "")) buf.push(lines[++i].replace(/^\s{2}/, ""));
       v = fold ? buf.join(" ").replace(/\s+/g, " ").trim() : buf.join("\n").trim();
-    } else if (/^(['"]).*\1$/.test(v)) {
-      v = v[0] === '"' ? JSON.parse(v) : v.slice(1, -1).replace(/''/g, "'");
+    } else {
+      // long values are wrapped onto indented lines by the editor: join them back
+      while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1]) && !/^\s*-\s/.test(lines[i + 1])) v += " " + lines[++i].trim();
+      if (/^(['"])[\s\S]*\1$/.test(v)) {
+        try { v = v[0] === '"' ? JSON.parse(v) : v.slice(1, -1).replace(/''/g, "'"); } catch (e) { v = v.slice(1, -1); }
+      }
     }
     data[k] = v;
   }
