@@ -2,7 +2,7 @@
 # Login is with your GitHub account (through Netlify). Change "repo" to your repository.
 backend:
   name: github
-  repo: AliSamirSafi1/personal-website
+  repo: alifourapp/personal-website
   branch: main
 
 media_folder: assets/uploads
