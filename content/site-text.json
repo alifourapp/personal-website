@@ -1,0 +1,23 @@
+{
+ "lists": {
+  "PUBS": [
+   {
+    "ar_t": "رؤى حول معارف واتجاهات وممارسات استخدام النباتات الطبية في الإمارات: دراسة مقطعية",
+    "en_t": "Insights into Knowledge, Attitudes, and Practices of Medicinal Plant Use in the United Arab Emirates: A Cross-Sectional Study",
+    "src": "Alraish, Alsheriafi, Alkuwaiti, Safi S. K., & Safi A. (2026). Frontiers in Nutrition, 13, 1755440 · Scopus Q1",
+    "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1755440/abstract"
+   },
+   {
+    "ar_t": "تجربة",
+    "en_t": "Test",
+    "src": "Test.test",
+    "url": "Test_test"
+   },
+   {
+    "ar_t": "توسيع النماذج الخطية المختلطة إلى طرق تنبؤية حديثة: انحدار Ridge ذو التأثيرات المختلطة وأشجار الانحدار",
+    "en_t": "Extension of Linear Mixed Models to Modern Predictive Methods: Mixed-Effects Ridge Regression and Regression Trees",
+    "src": "El-Horbaty, Alhefeiti, Safi A. S., Badawi, Estaitia, & Alzaghali (2025). Journal of Statistics and Computer Science, 4(2), 69–80"
+   }
+  ]
+ }
+}
