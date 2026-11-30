@@ -67,6 +67,7 @@ footer{ color:var(--faint); font-size:12.5px; margin-top:22px }
 
   <section class="kpis">
     <div class="card kpi"><div class="l">المقالات المنشورة</div><div class="n" id="kPosts">…</div><div class="s" id="kPostsS"></div></div>
+    <div class="card kpi"><div class="l">المشاريع المنشورة</div><div class="n" id="kProj">…</div><div class="s" id="kProjS">في صفحة المشاريع</div></div>
     <div class="card kpi"><div class="l">المسودات</div><div class="n" id="kDrafts">…</div><div class="s">محفوظة ولا تظهر للزوار</div></div>
     <div class="card kpi"><div class="l">مجموع الإعجابات</div><div class="n" id="kLikes">…</div><div class="s" id="kLikesS">من زر الإعجاب في المقالات</div></div>
     <div class="card kpi"><div class="l">زيارات الموقع</div><div class="n" id="kVisits">…</div><div class="s" id="kVisitsS"></div></div>
@@ -168,6 +169,11 @@ async function gcCount(path) { // GoatCounter public counter; 404 means no visit
     $("#kLast").textContent = days === 0 ? "اليوم" : `قبل ${nf(days)} يوم`;
     $("#kLastS").textContent = title(posts[0]);
   } else { $("#kLast").textContent = "—"; }
+
+  // Projects
+  const projs = await getJSON("/content/projects.json").catch(() => null);
+  $("#kProj").innerHTML = Array.isArray(projs) ? nf(projs.length) : '<span class="na">—</span>';
+  if (info && Array.isArray(info.project_drafts) && info.project_drafts.length) $("#kProjS").textContent = `و${nf(info.project_drafts.length)} مسودة`;
 
   // Tags
   const tc = {}; posts.forEach(p => (p.ar && p.ar.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));

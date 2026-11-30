@@ -325,3 +325,10 @@ html body [data-slate-editor="true"] * { color: inherit; }
 html body [data-slate-editor="true"] { border-bottom-width: 1.5px; }
 html body [class*="-PageLogoIcon"] { background: url("/assets/profile.jpg") center/cover no-repeat; }
 html body [class*="-PageLogoIcon"] > * { display: none; }
+
+/* tabs: articles / projects */
+.ali-tabs { display: inline-flex; gap: 4px; padding: 5px; margin: 0 0 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+.ali-tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 14.5px; text-decoration: none; transition: background .2s, color .2s; }
+.ali-tabs a svg { width: 18px; height: 18px; }
+.ali-tabs a:hover { color: var(--accent); }
+.ali-tabs a.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); }

@@ -81,3 +81,41 @@ new MutationObserver(() => {
   document.querySelectorAll('input[type="text"]:not([dir]), textarea:not([dir]), [contenteditable="true"]:not([dir])')
     .forEach(el => el.setAttribute("dir", "auto"));
 }).observe(document.documentElement, { childList: true, subtree: true });
+
+// Project preview: the card and page as the visitor will see them, in both languages.
+const CAT_NAMES = { stat: "النمذجة الإحصائية", bi: "لوحات Power BI", ai: "الذكاء الاصطناعي والهاكاثون" };
+const ProjectPreview = createClass({
+  render() {
+    const e = this.props.entry, get = k => e.getIn(["data", k]);
+    const js = v => (v && v.toJS ? v.toJS() : v || []);
+    const imgs = js(get("imgs")).filter(Boolean), hl = js(get("hl")), tools = js(get("tools")), tags = js(get("tags"));
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const when = get("when") || "", url = get("url") || "", draft = get("draft") === true;
+    const checks = [
+      [!!(get("ar_t") && get("en_t")), "الاسم مكتوب باللغتين"],
+      [!!(get("ar") && get("en")), "الوصف مكتوب باللغتين"],
+      [imgs.length > 0, imgs.length ? `عدد الصور ${imgs.length}` : "لا توجد صور، سيظهر رسم بدلًا منها"],
+      [tags.length > 0, tags.length ? `الوسم الظاهر على الصورة: ${tags[0]}` : "أضف وسمًا واحدًا على الأقل"],
+      [true, url ? "فيه رابط لوحة Power BI وستظهر داخل الصفحة" : "بدون لوحة Power BI"],
+      [!draft, draft ? "مسودة: لن يظهر في الموقع" : "سيظهر في الموقع بعد النشر"],
+    ];
+    return h("div", { dir: "rtl", lang: "ar", className: "pv-root" + (dark ? " pv-dark" : "") },
+      h("div", { className: "pv" },
+        imgs.length ? h("img", { className: "pv-cover", src: this.props.getAsset(imgs[0]).toString(), alt: "" }) : null,
+        h("div", { className: "pv-in" },
+          h("div", { className: "pv-meta" }, CAT_NAMES[get("c")] || "", h("span", null, "·"), when === "Live" ? "لوحة منشورة" : when),
+          h("h1", null, get("ar_t") || "اسم المشروع"),
+          h("p", { className: "pv-sum", dir: "ltr", style: { textAlign: "left" } }, get("en_t") || ""),
+          h("div", { className: "pv-body" },
+            h("p", null, get("ar") || ""),
+            get("en") ? h("p", { dir: "ltr", style: { textAlign: "left", color: "var(--muted)" } }, get("en")) : null,
+            hl.length ? h("ul", null, hl.map((x, i) => h("li", { key: i }, x && x.ar))) : null),
+          (tools.length || tags.length) ? h("div", { className: "pv-tags", style: { marginTop: "18px" } }, tools.concat(tags).map((x, i) => h("span", { key: i }, x))) : null
+        )
+      ),
+      h("div", { className: "pv-check" }, h("b", null, "قبل النشر"),
+        h("ul", { style: { padding: 0, margin: 0 } }, checks.map(([ok, txt], i) => h("li", { key: i, className: ok ? "ok" : "warn" }, txt))))
+    );
+  },
+});
+CMS.registerPreviewTemplate("projects", ProjectPreview);

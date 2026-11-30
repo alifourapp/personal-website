@@ -53,10 +53,32 @@ for (const lang of ["ar", "en"]) {
 }
 const list = Object.values(posts).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 fs.writeFileSync(path.join(__dirname, "content", "posts.json"), JSON.stringify(list, null, 1));
+// Projects: content/projects/*.json (edited from /admin) -> content/projects.json for the site
+const projDir = path.join(__dirname, "content", "projects"), projects = [], projectDrafts = [];
+if (fs.existsSync(projDir)) {
+  for (const f of fs.readdirSync(projDir).filter(f => f.endsWith(".json"))) {
+    let p; try { p = JSON.parse(fs.readFileSync(path.join(projDir, f), "utf8")); } catch (e) { console.warn("skipped (not valid JSON): " + f); continue; }
+    p.id = String(p.id || f.replace(/\.json$/, "")).toLowerCase().replace(/[^a-z0-9-]/g, "-");
+    if (p.draft === true || p.draft === "true") { projectDrafts.push({ id: p.id, title: p.ar_t || p.en_t || p.id }); continue; }
+    const list = v => Array.isArray(v) ? v.filter(x => x !== null && x !== "") : (v ? String(v).split(",").map(x => x.trim()).filter(Boolean) : []);
+    projects.push({
+      id: p.id, order: Number(p.order) || 999, c: p.c || "stat", when: p.when || "",
+      ar_t: p.ar_t || p.en_t || p.id, en_t: p.en_t || p.ar_t || p.id, ar: p.ar || p.en || "", en: p.en || p.ar || "",
+      hl: list(p.hl).map(h => [h.ar || h.en || "", h.en || h.ar || ""]).filter(h => h[0] || h[1]),
+      tools: list(p.tools), tags: list(p.tags), imgs: list(p.imgs), url: p.url || ""
+    });
+  }
+}
+projects.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+projects.forEach(p => { delete p.order; if (!p.hl.length) delete p.hl; if (!p.url) delete p.url; });
+fs.writeFileSync(path.join(__dirname, "content", "projects.json"), JSON.stringify(projects, null, 1));
+
 // Small file for the dashboard at /admin/dashboard.html
 fs.writeFileSync(path.join(__dirname, "content", "build-info.json"), JSON.stringify({
   built_at: new Date().toISOString(),
   posts: list.length,
+  projects: projects.length,
+  project_drafts: projectDrafts,
   drafts: Object.values(drafts).sort((a, b) => String(b.date).localeCompare(String(a.date)))
 }, null, 1));
-console.log(`posts.json: ${list.length} post(s), ${Object.keys(drafts).length} draft(s)`);
+console.log(`posts.json: ${list.length} post(s), ${Object.keys(drafts).length} draft(s); projects.json: ${projects.length} project(s), ${projectDrafts.length} draft(s)`);

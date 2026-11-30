@@ -13,6 +13,7 @@
 
   var ICON = {
     pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
@@ -62,6 +63,17 @@
     if (content && !content.querySelector(".ali-brand")) {
       content.insertBefore(el('<a class="ali-brand" href="#/collections/blog"><span class="ali-brand-mark">' + ICON.pen + '</span><span><b>استوديو الكتابة</b><small>مدونة علي سمير صافي</small></span></a>'), content.firstChild);
     }
+    // tabs to switch between articles and projects, above the collection header
+    var top = document.querySelector('[class*="-CollectionTopContainer"]');
+    var cur = (location.hash.match(/collections\/([^/?]+)/) || [])[1] || "blog";
+    if (top && top.parentNode) {
+      var tabs = top.parentNode.querySelector(".ali-tabs");
+      if (!tabs) {
+        tabs = el('<nav class="ali-tabs"><a data-c="blog" href="#/collections/blog">' + ICON.pen + '<span>المقالات</span></a><a data-c="projects" href="#/collections/projects">' + ICON.grid + '<span>المشاريع</span></a></nav>');
+        top.parentNode.insertBefore(tabs, top);
+      }
+      tabs.querySelectorAll("a").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-c") === cur); });
+    }
     var nav = document.querySelector('[class*="-AppHeaderNavList"]');
     if (nav && !nav.querySelector(".ali-nav-dash")) {
       var proto = nav.querySelector('[class*="-AppHeaderNavLink"]');
@@ -86,6 +98,7 @@
     });
   }
 
+  window.addEventListener("hashchange", function () { requestAnimationFrame(decorate); });
   var queued = false;
   new MutationObserver(function () {
     if (queued) return; queued = true;

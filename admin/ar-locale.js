@@ -18,7 +18,7 @@ CMS.registerLocale("ar", {
  },
  "app": {
   "header": {
-   "content": "المقالات",
+   "content": "المحتوى",
    "workflow": "سير التحرير",
    "deploys": "النشر",
    "deploysDeployed": "تم النشر",
@@ -61,10 +61,10 @@ CMS.registerLocale("ar", {
    "groupBy": "تجميع حسب"
   },
   "entries": {
-   "loadingEntries": "جارٍ تحميل المقالات...",
-   "cachingEntries": "جارٍ تجهيز المقالات...",
+   "loadingEntries": "جارٍ التحميل...",
+   "cachingEntries": "جارٍ التجهيز...",
    "longerLoading": "قد يستغرق هذا بضع دقائق",
-   "noEntries": "لا توجد مقالات بعد",
+   "noEntries": "لا يوجد شيء هنا بعد",
    "unpublishedHeader": "غير منشور"
   },
   "groups": {
@@ -113,14 +113,14 @@ CMS.registerLocale("ar", {
    "onUpdatingWithUnsavedChanges": "لديك تعديلات غير محفوظة، احفظها أولًا.",
    "onPublishingNotReady": "غيّر الحالة إلى \"جاهز\" قبل النشر.",
    "onPublishingWithUnsavedChanges": "لديك تعديلات غير محفوظة، احفظها قبل النشر.",
-   "onPublishing": "هل تريد نشر هذا المقال؟",
-   "onUnpublishing": "هل تريد إلغاء نشر هذا المقال؟",
-   "onDeleteWithUnsavedChanges": "هل تريد حذف هذا المقال المنشور مع تعديلاتك غير المحفوظة؟",
-   "onDeletePublishedEntry": "هل تريد حذف هذا المقال نهائيًا من الموقع؟",
+   "onPublishing": "هل تريد النشر الآن؟",
+   "onUnpublishing": "هل تريد إلغاء النشر؟",
+   "onDeleteWithUnsavedChanges": "هل تريد الحذف مع تعديلاتك غير المحفوظة؟",
+   "onDeletePublishedEntry": "هل تريد الحذف نهائيًا من الموقع؟",
    "onDeleteUnpublishedChangesWithUnsavedChanges": "سيتم حذف كل التعديلات غير المنشورة وغير المحفوظة. هل تريد المتابعة؟",
    "onDeleteUnpublishedChanges": "سيتم حذف كل التعديلات غير المنشورة. هل تريد المتابعة؟",
-   "loadingEntry": "جارٍ تحميل المقال...",
-   "confirmLoadBackup": "وجدنا نسخة محفوظة تلقائيًا من هذا المقال لم تُنشر. هل تريد استعادتها؟"
+   "loadingEntry": "جارٍ التحميل...",
+   "confirmLoadBackup": "وجدنا نسخة محفوظة تلقائيًا لم تُنشر. هل تريد استعادتها؟"
   },
   "editorInterface": {
    "toggleI18n": "إظهار اللغتين جنبًا إلى جنب",
@@ -148,14 +148,14 @@ CMS.registerLocale("ar", {
    "publish": "نشر",
    "published": "منشور",
    "unpublish": "إلغاء النشر",
-   "duplicate": "نسخ المقال",
+   "duplicate": "إنشاء نسخة",
    "unpublishing": "جارٍ إلغاء النشر...",
-   "publishAndCreateNew": "انشر وابدأ مقالًا جديدًا",
+   "publishAndCreateNew": "انشر وابدأ جديدًا",
    "publishAndDuplicate": "انشر وأنشئ نسخة",
    "deleteUnpublishedChanges": "حذف التعديلات غير المنشورة",
-   "deleteUnpublishedEntry": "حذف المقال غير المنشور",
-   "deletePublishedEntry": "حذف المقال المنشور",
-   "deleteEntry": "حذف المقال",
+   "deleteUnpublishedEntry": "حذف غير المنشور",
+   "deletePublishedEntry": "حذف نهائيًا",
+   "deleteEntry": "حذف",
    "saving": "جارٍ الحفظ...",
    "save": "حفظ",
    "statusInfoTooltipDraft": "المقال مسودة.",
@@ -329,10 +329,10 @@ CMS.registerLocale("ar", {
    }
   },
   "toast": {
-   "onFailToLoadEntries": "تعذّر تحميل المقال: %{details}",
+   "onFailToLoadEntries": "تعذّر التحميل: %{details}",
    "onFailToLoadDeployPreview": "تعذّر تحميل المعاينة: %{details}",
-   "onFailToPersist": "تعذّر حفظ المقال: %{details}",
-   "onFailToDelete": "تعذّر حذف المقال: %{details}",
+   "onFailToPersist": "تعذّر الحفظ: %{details}",
+   "onFailToDelete": "تعذّر الحذف: %{details}",
    "onFailToUpdateStatus": "تعذّر تحديث الحالة: %{details}",
    "missingRequiredField": "نسيت حقلًا مطلوبًا. أكمله ثم احفظ.",
    "entrySaved": "تم الحفظ",
@@ -341,9 +341,9 @@ CMS.registerLocale("ar", {
    "entriesLive": "%{count} changes are live",
    "entryDeployFailed": "فشل بناء الموقع",
    "viewSite": "عرض",
-   "viewEntry": "عرض المقال",
+   "viewEntry": "عرض",
    "viewBuildLog": "View build log",
-   "entryPublished": "تم نشر المقال، وسيظهر في الموقع خلال دقيقة تقريبًا",
+   "entryPublished": "تم النشر، ويظهر في الموقع خلال دقيقة تقريبًا",
    "entryUnpublished": "تم إلغاء النشر",
    "onFailToPublishEntry": "تعذّر النشر: %{details}",
    "onFailToUnpublishEntry": "تعذّر إلغاء النشر: %{details}",
@@ -383,7 +383,7 @@ CMS.registerLocale("ar", {
   "workflowList": {
    "onDeleteEntry": "هل تريد حذف هذا المقال؟",
    "onPublishingNotReadyEntry": "Only items with a \"Ready\" status can be published. Please drag the card to the \"Ready\" column to enable publishing.",
-   "onPublishEntry": "هل تريد نشر هذا المقال؟",
+   "onPublishEntry": "هل تريد النشر الآن؟",
    "draftHeader": "مسودات",
    "inReviewHeader": "قيد المراجعة",
    "readyHeader": "جاهز",

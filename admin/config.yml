@@ -101,3 +101,77 @@ collections:
         i18n: true
         modes: [rich_text, raw]
         hint: "استخدم (عنوان 2) للعناوين الفرعية. لإضافة صورة داخل النص اضغط + ثم Image."
+
+  - name: projects
+    label: "المشاريع"
+    label_singular: "مشروع جديد"
+    description: "كل مشروع يظهر في صفحة المشاريع وله صفحة مستقلة. اكتب الاسم والوصف باللغتين، وأضف الصور ورابط لوحة Power BI إن وُجد."
+    folder: content/projects
+    create: true
+    delete: true
+    extension: json
+    format: json
+    identifier_field: ar_t
+    slug: "{{fields.id}}"
+    media_folder: /assets/projects
+    public_folder: /assets/projects
+    preview_path: "#project-{{fields.id}}"
+    summary: "{{ar_t}} · {{when}}{{draft | ternary(' · مسودة', '')}}"
+    sortable_fields: [order, ar_t]
+    view_filters:
+      - {label: "المسودات فقط", field: draft, pattern: true}
+    view_groups:
+      - {label: "التصنيف", field: c}
+    fields:
+      - {label: "اسم المشروع بالعربية", name: ar_t, widget: string}
+      - {label: "اسم المشروع بالإنجليزية", name: en_t, widget: string}
+      - label: "رابط المشروع"
+        name: id
+        widget: string
+        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط، مثل: sales-dashboard. يصبح الرابط: موقعك/#project-sales-dashboard. لا تغيّره بعد النشر."
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات فقط، بدون مسافات"]
+      - label: "التصنيف"
+        name: c
+        widget: select
+        default: stat
+        options:
+          - {label: "النمذجة الإحصائية", value: stat}
+          - {label: "لوحات Power BI", value: bi}
+          - {label: "الذكاء الاصطناعي والهاكاثون", value: ai}
+      - label: "الحالة أو التاريخ"
+        name: when
+        widget: string
+        default: "Live"
+        hint: "اكتب Live إذا كانت لوحة منشورة، أو التاريخ بالإنجليزية مثل Spring 2026."
+      - {label: "الوصف بالعربية", name: ar, widget: text, hint: "جملتان أو ثلاث: ماذا حللت، وبأي بيانات، وما النتيجة."}
+      - {label: "الوصف بالإنجليزية", name: en, widget: text}
+      - label: "أبرز النقاط"
+        name: hl
+        widget: list
+        required: false
+        label_singular: "نقطة"
+        summary: "{{fields.ar}}"
+        hint: "اختياري. تظهر كقائمة في صفحة المشروع."
+        fields:
+          - {label: "بالعربية", name: ar, widget: string}
+          - {label: "بالإنجليزية", name: en, widget: string}
+      - label: "صور المشروع"
+        name: imgs
+        widget: list
+        required: false
+        label_singular: "صورة"
+        hint: "الصورة الأولى هي الغلاف. الأفضل صور أفقية بعرض 1600 بكسل تقريبًا."
+        field: {label: "صورة", name: img, widget: image}
+      - label: "الأدوات"
+        name: tools
+        widget: list
+        required: false
+        hint: "افصل بفاصلة، مثل: Power BI, Excel, Python. الأدوات التي لها شعار: Power BI وExcel وPython وR وRStudio وSPSS وTableau وPyCharm وZoho."
+      - {label: "الوسوم", name: tags, widget: list, hint: "افصل بفاصلة. الوسم الأول يظهر على صورة المشروع."}
+      - label: "رابط لوحة Power BI"
+        name: url
+        widget: string
+        required: false
+        hint: "اختياري. من Power BI: File ← Embed report ← Publish to web، ثم انسخ الرابط. تظهر اللوحة داخل صفحة المشروع."
+      - {label: "الترتيب", name: order, widget: number, value_type: int, default: 100, hint: "الرقم الأصغر يظهر أولًا. المشاريع الحالية مرقّمة 10، 20، 30..."}
+      - {label: "مسودة؟", name: draft, widget: boolean, default: false, required: false, hint: "فعّله لحفظ المشروع دون أن يظهر في الموقع."}
