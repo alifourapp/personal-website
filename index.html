@@ -12,12 +12,12 @@
 <style>
 /* Layout: one long glass-panel page over a soft, slow "data field" backdrop; sticky glass nav; sections stack to one column on phones. */
 :root{
-  --bg:#EDF0F5; --bg-2:#E1E7F0;
+  --bg:#E6EFFC; --bg-2:#D5E4F8;
   --ink:#141B2B; --muted:#526079; --faint:#7D879C;
   --accent:#1E4FA0; --accent-ink:#F3F7F5; --sand:#3E8FC4;
   --glass:rgba(255,255,255,.52); --glass-strong:rgba(255,255,255,.72);
   --edge:rgba(255,255,255,.75); --line:rgba(20,27,43,.10);
-  --blob-a:#BBD0EE; --blob-b:#D3E3F6; --blob-c:#A9C4EA;
+  --blob-a:#A8CBF6; --blob-b:#C8DEFA; --blob-c:#93BBF0;
   --shadow:0 10px 40px -18px rgba(20,30,60,.35);
   --sans:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
   --sans-en:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -25,21 +25,21 @@
   --r:22px;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0C111C; --bg-2:#111827;
-  --ink:#E5EAF3; --muted:#9AA6BC; --faint:#6E7A90;
-  --accent:#8DB5F5; --accent-ink:#0C111C; --sand:#7CC4E8;
-  --glass:rgba(22,30,48,.50); --glass-strong:rgba(26,36,58,.75);
+  --bg:#13213B; --bg-2:#182A49;
+  --ink:#E8EDF6; --muted:#A8B4CA; --faint:#808CA4;
+  --accent:#8DB5F5; --accent-ink:#13213B; --sand:#7CC4E8;
+  --glass:rgba(30,46,78,.50); --glass-strong:rgba(34,52,88,.75);
   --edge:rgba(255,255,255,.08); --line:rgba(255,255,255,.08);
-  --blob-a:#1B2D52; --blob-b:#16314A; --blob-c:#1A2748;
+  --blob-a:#26457E; --blob-b:#1F4A70; --blob-c:#253D78;
   --shadow:0 10px 40px -18px rgba(0,0,0,.7); color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#0C111C; --bg-2:#111827;
-  --ink:#E5EAF3; --muted:#9AA6BC; --faint:#6E7A90;
-  --accent:#8DB5F5; --accent-ink:#0C111C; --sand:#7CC4E8;
-  --glass:rgba(22,30,48,.50); --glass-strong:rgba(26,36,58,.75);
+  --bg:#13213B; --bg-2:#182A49;
+  --ink:#E8EDF6; --muted:#A8B4CA; --faint:#808CA4;
+  --accent:#8DB5F5; --accent-ink:#13213B; --sand:#7CC4E8;
+  --glass:rgba(30,46,78,.50); --glass-strong:rgba(34,52,88,.75);
   --edge:rgba(255,255,255,.08); --line:rgba(255,255,255,.08);
-  --blob-a:#1B2D52; --blob-b:#16314A; --blob-c:#1A2748;
+  --blob-a:#26457E; --blob-b:#1F4A70; --blob-c:#253D78;
   --shadow:0 10px 40px -18px rgba(0,0,0,.7); color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -58,7 +58,7 @@ img{max-width:100%;display:block}
 .field i:nth-child(2){width:38vmax;height:38vmax;background:var(--blob-b);top:30vh;inset-inline-end:-14vmax;animation-duration:32s}
 .field i:nth-child(3){width:34vmax;height:34vmax;background:var(--blob-c);bottom:-16vmax;inset-inline-start:20vw;animation-duration:38s}
 /* square grid from the earlier design, layered on top of the soft blobs, fading out down the page */
-.field::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 15%,transparent),transparent 65%);filter:blur(20px);pointer-events:none}
+.field::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%);filter:blur(20px);pointer-events:none}
 .field::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);opacity:.55;pointer-events:none}
 
 @keyframes drift{to{transform:translate3d(4vmax,3vmax,0) scale(1.08)}}
